@@ -1,0 +1,2351 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Program Keahlian | SMK Nurjamilah Bekasi</title>
+
+<meta name="description" content="Kenali program keahlian Manajemen Perkantoran dan Rekayasa Perangkat Lunak SMK Nurjamilah Bekasi.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================================
+   01. GLOBAL
+========================================= */
+
+:root {
+    --primary:#0B3B75;
+    --secondary:#1565C0;
+    --orange:#FF8C00;
+    --orange-light:#FFF3E6;
+    --white:#FFFFFF;
+    --dark:#14243A;
+    --gray:#64748B;
+    --light:#F5F8FC;
+    --border:#E8EDF5;
+    --shadow:0 15px 40px rgba(11,59,117,.09);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:100px;
+}
+
+body {
+    font-family:'Inter',sans-serif;
+    color:var(--dark);
+    background:white;
+    overflow-x:hidden;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+img {
+    max-width:100%;
+    display:block;
+}
+
+button {
+    font-family:inherit;
+}
+
+.container {
+    width:min(1200px,90%);
+    margin:auto;
+}
+
+.section {
+    padding:85px 0;
+}
+
+.section-heading {
+    max-width:700px;
+    text-align:center;
+    margin:0 auto 45px;
+}
+
+.section-label {
+    display:inline-block;
+    color:var(--orange);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:13px;
+}
+
+.section-heading h2 {
+    color:var(--primary);
+    font-size:clamp(27px,3vw,37px);
+    font-weight:900;
+    line-height:1.3;
+    letter-spacing:-1px;
+}
+
+.section-heading p {
+    color:var(--gray);
+    font-size:13px;
+    line-height:1.9;
+    margin-top:13px;
+}
+
+
+/* =========================================
+   02. TOPBAR
+========================================= */
+
+.topbar {
+    background:var(--primary);
+    color:white;
+    padding:10px 0;
+    font-size:11px;
+}
+
+.topbar-content {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.topbar-left {
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.topbar i {
+    color:#FFB347;
+    margin-right:6px;
+}
+
+.topbar-social {
+    display:flex;
+    gap:17px;
+}
+
+
+/* =========================================
+   03. NAVBAR
+========================================= */
+
+.navbar {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    height:85px;
+    background:rgba(255,255,255,.97);
+    border-bottom:1px solid #edf0f5;
+    transition:.3s;
+}
+
+.navbar.scrolled {
+    height:72px;
+    box-shadow:0 5px 25px rgba(0,0,0,.07);
+}
+
+.nav-content {
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img {
+    width:49px;
+    height:49px;
+    object-fit:contain;
+}
+
+.logo-text h2 {
+    color:var(--primary);
+    font-size:16px;
+    font-weight:900;
+}
+
+.logo-text p {
+    font-size:9px;
+    color:var(--gray);
+    letter-spacing:1px;
+    margin-top:4px;
+}
+
+.nav-menu {
+    display:flex;
+    align-items:center;
+    gap:23px;
+    list-style:none;
+}
+
+.nav-menu a {
+    font-size:11px;
+    font-weight:700;
+    color:#475569;
+    transition:.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color:var(--secondary);
+}
+
+.nav-menu a.active {
+    position:relative;
+}
+
+.nav-menu a.active::after {
+    content:"";
+    position:absolute;
+    height:3px;
+    width:100%;
+    background:var(--orange);
+    bottom:-12px;
+    left:0;
+    border-radius:5px;
+}
+
+.nav-cta {
+    background:var(--orange);
+    color:white!important;
+    padding:13px 20px;
+    border-radius:8px;
+}
+
+.menu-toggle {
+    display:none;
+    background:none;
+    border:none;
+    font-size:23px;
+    color:var(--primary);
+    cursor:pointer;
+}
+
+
+/* =========================================
+   04. HERO
+========================================= */
+
+.hero {
+    min-height:390px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+
+    background:
+    linear-gradient(90deg,rgba(5,32,69,.96),rgba(5,43,87,.75)),
+    url('assets/images/sekolah/hero-sekolah.jpg');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero::after {
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+    right:-100px;
+    bottom:-250px;
+}
+
+.hero-content {
+    position:relative;
+    z-index:2;
+    padding:75px 0;
+}
+
+.breadcrumb {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    color:rgba(255,255,255,.7);
+    font-size:11px;
+    margin-bottom:25px;
+}
+
+.breadcrumb a {
+    color:#FFB347;
+}
+
+.breadcrumb i {
+    font-size:9px;
+}
+
+.hero h1 {
+    color:white;
+    font-size:clamp(36px,5vw,54px);
+    font-weight:900;
+    letter-spacing:-1.5px;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero h1 span {
+    color:#FFAA38;
+}
+
+.hero p {
+    color:rgba(255,255,255,.84);
+    font-size:14px;
+    line-height:1.9;
+    max-width:650px;
+}
+
+.hero-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:30px;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 22px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:800;
+    transition:.3s;
+}
+
+.btn-primary {
+    background:var(--orange);
+    color:white;
+}
+
+.btn-primary:hover {
+    background:#e77d00;
+    transform:translateY(-3px);
+}
+
+.btn-outline {
+    border:1px solid rgba(255,255,255,.55);
+    color:white;
+}
+
+.btn-outline:hover {
+    background:white;
+    color:var(--primary);
+}
+
+
+/* =========================================
+   05. INTRODUCTION
+========================================= */
+
+.intro {
+    text-align:center;
+    padding:65px 0 75px;
+}
+
+.intro-text {
+    max-width:850px;
+    margin:auto;
+}
+
+.intro-text p {
+    color:var(--gray);
+    font-size:14px;
+    line-height:2;
+}
+
+
+/* =========================================
+   06. PROGRAM OVERVIEW
+========================================= */
+
+.program-overview {
+    background:var(--light);
+}
+
+.program-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.program-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.program-card:hover {
+    transform:translateY(-7px);
+    box-shadow:var(--shadow);
+}
+
+.program-image {
+    height:260px;
+    overflow:hidden;
+    position:relative;
+}
+
+.program-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.program-card:hover .program-image img {
+    transform:scale(1.05);
+}
+
+.program-tag {
+    position:absolute;
+    bottom:17px;
+    left:17px;
+    background:var(--orange);
+    color:white;
+    padding:9px 14px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.program-content {
+    padding:27px;
+}
+
+.program-content .small-label {
+    color:var(--orange);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.program-content h3 {
+    color:var(--primary);
+    font-size:23px;
+    font-weight:900;
+    margin:12px 0;
+}
+
+.program-content p {
+    color:var(--gray);
+    font-size:12px;
+    line-height:1.9;
+}
+
+.program-link {
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-top:23px;
+    color:var(--secondary);
+    font-size:12px;
+    font-weight:800;
+}
+
+.program-link:hover {
+    color:var(--orange);
+}
+
+
+/* =========================================
+   07. PROGRAM DETAIL
+========================================= */
+
+.program-detail {
+    padding:90px 0;
+}
+
+.program-detail:nth-child(even) {
+    background:var(--light);
+}
+
+.detail-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:60px;
+}
+
+.detail-grid.reverse .detail-image {
+    order:2;
+}
+
+.detail-grid.reverse .detail-content {
+    order:1;
+}
+
+.detail-image {
+    position:relative;
+}
+
+.detail-image img {
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.detail-content h2 {
+    color:var(--primary);
+    font-size:32px;
+    font-weight:900;
+    line-height:1.3;
+    margin:12px 0 18px;
+}
+
+.detail-content > p {
+    color:var(--gray);
+    font-size:13px;
+    line-height:2;
+    margin-bottom:15px;
+}
+
+.detail-label {
+    display:inline-block;
+    color:var(--orange);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.competency-title {
+    font-size:14px;
+    color:var(--primary);
+    font-weight:800;
+    margin:25px 0 15px;
+}
+
+.competency-list {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.competency-item {
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    color:#475569;
+    font-size:11px;
+    line-height:1.7;
+}
+
+.competency-item i {
+    color:var(--orange);
+    margin-top:3px;
+}
+
+.detail-button {
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    background:var(--primary);
+    color:white;
+    padding:14px 20px;
+    border-radius:8px;
+    margin-top:28px;
+    font-size:11px;
+    font-weight:800;
+    transition:.3s;
+}
+
+.detail-button:hover {
+    background:var(--secondary);
+    transform:translateY(-3px);
+}
+
+
+/* =========================================
+   08. LEARNING ACTIVITIES
+========================================= */
+
+.activity-section {
+    background:white;
+}
+
+.activity-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.activity-card {
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:26px;
+    background:white;
+    transition:.3s;
+}
+
+.activity-card:hover {
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
+}
+
+.activity-icon {
+    width:52px;
+    height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:var(--orange-light);
+    color:var(--orange);
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.activity-card:nth-child(2) .activity-icon {
+    background:#EAF2FC;
+    color:var(--secondary);
+}
+
+.activity-card:nth-child(3) .activity-icon {
+    background:#E7F7EF;
+    color:#16865C;
+}
+
+.activity-card h3 {
+    color:var(--primary);
+    font-size:14px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.activity-card p {
+    color:var(--gray);
+    font-size:12px;
+    line-height:1.9;
+}
+
+
+/* =========================================
+   09. CAREER
+========================================= */
+
+.career-section {
+    background:var(--light);
+}
+
+.career-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.career-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:22px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+    transition:.3s;
+}
+
+.career-card:hover {
+    transform:translateY(-4px);
+    box-shadow:var(--shadow);
+}
+
+.career-card i {
+    min-width:43px;
+    height:43px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:11px;
+    background:var(--orange-light);
+    color:var(--orange);
+    font-size:19px;
+}
+
+.career-card h3 {
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+}
+
+
+/* =========================================
+   10. COMPARISON
+========================================= */
+
+.comparison-section {
+    background:white;
+}
+
+.comparison-wrapper {
+    overflow-x:auto;
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.comparison-table {
+    width:100%;
+    min-width:600px;
+    border-collapse:collapse;
+}
+
+.comparison-table th {
+    background:var(--primary);
+    color:white;
+    padding:19px;
+    text-align:left;
+    font-size:12px;
+}
+
+.comparison-table td {
+    padding:18px;
+    border-bottom:1px solid var(--border);
+    font-size:12px;
+    line-height:1.8;
+    color:#475569;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom:none;
+}
+
+.comparison-table td:first-child {
+    color:var(--primary);
+    font-weight:800;
+}
+
+
+/* =========================================
+   11. GALLERY
+========================================= */
+
+.gallery-section {
+    background:var(--light);
+}
+
+.gallery-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.gallery-item {
+    overflow:hidden;
+    border-radius:13px;
+    height:230px;
+    position:relative;
+    background:#e7edf5;
+}
+
+.gallery-item img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.gallery-item:hover img {
+    transform:scale(1.07);
+}
+
+.gallery-caption {
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:30px 17px 16px;
+    color:white;
+    font-size:12px;
+    font-weight:800;
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+}
+
+
+/* =========================================
+   12. FAQ
+========================================= */
+
+.faq-section {
+    background:white;
+}
+
+.faq-container {
+    max-width:850px;
+    margin:auto;
+}
+
+.faq-item {
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:13px;
+    overflow:hidden;
+}
+
+.faq-question {
+    width:100%;
+    background:white;
+    border:none;
+    padding:21px;
+    text-align:left;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    cursor:pointer;
+    color:var(--primary);
+    font-size:13px;
+    font-weight:800;
+}
+
+.faq-question i {
+    color:var(--orange);
+    transition:.3s;
+}
+
+.faq-answer {
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+}
+
+.faq-answer p {
+    color:var(--gray);
+    font-size:12px;
+    line-height:1.9;
+    padding:0 21px 20px;
+}
+
+.faq-item.active .faq-question i {
+    transform:rotate(180deg);
+}
+
+
+/* =========================================
+   13. CTA
+========================================= */
+
+.cta-section {
+    padding:75px 0;
+    background:var(--light);
+}
+
+.cta-box {
+    background:linear-gradient(120deg,#0B3B75,#1565C0);
+    padding:50px;
+    border-radius:22px;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+}
+
+.cta-box h2 {
+    font-size:27px;
+    font-weight:900;
+    margin-bottom:12px;
+}
+
+.cta-box p {
+    color:rgba(255,255,255,.82);
+    font-size:13px;
+    line-height:1.8;
+    max-width:600px;
+}
+
+.cta-button {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--orange);
+    padding:16px 22px;
+    border-radius:8px;
+    color:white;
+    font-size:12px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.footer {
+    background:#082B55;
+    padding:35px 0;
+    color:white;
+}
+
+.footer-content {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer p {
+    color:rgba(255,255,255,.7);
+    font-size:12px;
+    line-height:1.8;
+}
+
+.footer-social {
+    display:flex;
+    gap:12px;
+}
+
+.footer-social a {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:rgba(255,255,255,.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s;
+}
+
+.footer-social a:hover {
+    background:var(--orange);
+}
+
+
+/* =========================================
+   15. BACK TO TOP
+========================================= */
+
+.back-top {
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:10px;
+    background:var(--orange);
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    z-index:900;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.back-top.show {
+    opacity:1;
+    visibility:visible;
+}
+
+
+/* =========================================
+   16. ANIMATION
+========================================= */
+
+.reveal {
+    opacity:0;
+    transform:translateY(25px);
+    transition:.7s ease;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+/* =========================================
+   17. TABLET
+========================================= */
+
+@media(max-width:1000px) {
+
+    .nav-menu {
+        gap:12px;
+    }
+
+    .nav-menu a {
+        font-size:10px;
+    }
+
+    .detail-grid {
+        gap:35px;
+    }
+
+    .detail-content h2 {
+        font-size:27px;
+    }
+
+}
+
+
+/* =========================================
+   18. MOBILE
+========================================= */
+
+@media(max-width:768px) {
+
+    .topbar-social {
+        display:none;
+    }
+
+    .topbar-content {
+        justify-content:center;
+    }
+
+    .navbar {
+        height:73px;
+    }
+
+    .logo img {
+        width:42px;
+        height:42px;
+    }
+
+    .logo-text h2 {
+        font-size:14px;
+    }
+
+    .menu-toggle {
+        display:block;
+    }
+
+    .nav-menu {
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:white;
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        padding:10px 5%;
+        box-shadow:0 15px 20px rgba(0,0,0,.08);
+        opacity:0;
+        visibility:hidden;
+        transform:translateY(-10px);
+        transition:.3s;
+    }
+
+    .nav-menu.active {
+        opacity:1;
+        visibility:visible;
+        transform:translateY(0);
+    }
+
+    .nav-menu li {
+        border-bottom:1px solid #eef1f5;
+    }
+
+    .nav-menu a {
+        display:block;
+        padding:15px 0;
+        font-size:13px;
+    }
+
+    .nav-menu a.active::after {
+        display:none;
+    }
+
+    .nav-menu li:last-child {
+        border:0;
+        padding:12px 0;
+    }
+
+    .nav-cta {
+        text-align:center;
+        padding:13px!important;
+    }
+
+    .hero {
+        min-height:350px;
+    }
+
+    .hero-content {
+        padding:60px 0;
+    }
+
+    .hero h1 {
+        font-size:37px;
+    }
+
+    .section {
+        padding:65px 0;
+    }
+
+    .program-grid,
+    .detail-grid {
+        grid-template-columns:1fr;
+    }
+
+    .detail-grid.reverse .detail-image,
+    .detail-grid.reverse .detail-content {
+        order:initial;
+    }
+
+    .detail-image img {
+        height:300px;
+    }
+
+    .activity-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .career-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .cta-box {
+        flex-direction:column;
+        align-items:flex-start;
+        padding:35px 25px;
+    }
+
+}
+
+
+/* =========================================
+   19. SMALL MOBILE
+========================================= */
+
+@media(max-width:480px) {
+
+    .container {
+        width:92%;
+    }
+
+    .topbar-left {
+        font-size:10px;
+    }
+
+    .hero h1 {
+        font-size:32px;
+    }
+
+    .hero-buttons {
+        flex-direction:column;
+    }
+
+    .btn {
+        width:100%;
+    }
+
+    .program-image {
+        height:210px;
+    }
+
+    .program-content {
+        padding:22px;
+    }
+
+    .detail-content h2 {
+        font-size:26px;
+    }
+
+    .competency-list {
+        grid-template-columns:1fr;
+    }
+
+    .activity-grid,
+    .career-grid,
+    .gallery-grid {
+        grid-template-columns:1fr;
+    }
+
+    .gallery-item {
+        height:230px;
+    }
+
+    .cta-box h2 {
+        font-size:23px;
+    }
+
+    .cta-button {
+        width:100%;
+        justify-content:center;
+    }
+
+    .footer-content {
+        flex-direction:column;
+        text-align:center;
+    }
+
+}
+
+
+/* =========================================
+   20. ACCESSIBILITY
+========================================= */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
+    }
+
+    .reveal {
+        opacity:1;
+        transform:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+    <div class="container topbar-content">
+
+        <div class="topbar-left">
+            <span><i class="fas fa-graduation-cap"></i> SMK Nurjamilah Bekasi</span>
+            <span><i class="fas fa-map-marker-alt"></i> Bekasi, Jawa Barat</span>
+        </div>
+
+        <div class="topbar-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar" id="navbar">
+
+    <div class="container nav-content">
+
+        <a href="index.html" class="logo">
+
+            <img src="assets/images/logo/logo-sekolah.png"
+                 alt="Logo SMK Nurjamilah"
+                 onerror="this.style.display='none'">
+
+            <div class="logo-text">
+                <h2>SMK NURJAMILAH</h2>
+                <p>BEKASI • JAWA BARAT</p>
+            </div>
+
+        </a>
+
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Buka navigasi"
+                aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+
+        <ul class="nav-menu" id="navMenu">
+
+            <li><a href="index.html">Beranda</a></li>
+
+            <li><a href="profil.html">Profil</a></li>
+
+            <li><a href="jurusan.html" class="active">Jurusan</a></li>
+
+            <li><a href="prestasi.html">Prestasi</a></li>
+
+            <li><a href="berita.html">Berita</a></li>
+
+            <li><a href="fasilitas.html">Fasilitas</a></li>
+
+            <li><a href="kontak.html">Kontak</a></li>
+
+            <li><a href="ppdb.html" class="nav-cta">PPDB <i class="fas fa-arrow-right"></i></a></li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <div class="breadcrumb">
+            <a href="index.html">Beranda</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Program Keahlian</span>
+        </div>
+
+        <h1>
+            Program <span>Keahlian</span>
+        </h1>
+
+        <p>
+            Temukan potensi dan kembangkan keterampilan
+            melalui program keahlian yang dirancang untuk
+            membekali peserta didik dengan pengetahuan,
+            kompetensi, kreativitas, dan kesiapan menghadapi
+            dunia kerja.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#daftar-program" class="btn btn-primary">
+                Jelajahi Program <i class="fas fa-arrow-down"></i>
+            </a>
+
+            <a href="ppdb.html" class="btn btn-outline">
+                Informasi PPDB <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<main>
+
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+
+    <div class="container intro-text reveal">
+
+        <span class="section-label">PENDIDIKAN KEJURUAN</span>
+
+        <div class="section-heading">
+            <h2>Mengembangkan Potensi, Membangun Kompetensi</h2>
+        </div>
+
+        <p>
+            SMK Nurjamilah Bekasi menghadirkan program keahlian
+            Manajemen Perkantoran dan Rekayasa Perangkat Lunak.
+            Kedua bidang ini memberikan kesempatan kepada
+            peserta didik untuk mengembangkan kemampuan
+            sesuai minat, bakat, serta arah karier yang ingin
+            dibangun.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PROGRAM OVERVIEW -->
+
+<section class="program-overview section" id="daftar-program">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">PILIHAN PROGRAM</span>
+
+            <h2>Dua Program Keahlian Unggulan</h2>
+
+            <p>
+                Kenali karakteristik setiap program dan
+                temukan bidang yang sesuai dengan minat
+                serta tujuan masa depanmu.
+            </p>
+
+        </div>
+
+
+        <div class="program-grid">
+
+            <article class="program-card reveal">
+
+                <div class="program-image">
+
+                    <img src="assets/images/jurusan/manajemen-perkantoran.jpg"
+                         alt="Pembelajaran Manajemen Perkantoran"
+                         loading="lazy">
+
+                    <span class="program-tag">PROGRAM 01</span>
+
+                </div>
+
+                <div class="program-content">
+
+                    <span class="small-label">MP</span>
+
+                    <h3>Manajemen Perkantoran</h3>
+
+                    <p>
+                        Mempelajari pengelolaan administrasi,
+                        korespondensi, pengarsipan, pelayanan
+                        bisnis, serta pemanfaatan teknologi
+                        dalam kegiatan perkantoran.
+                    </p>
+
+                    <a href="#mp" class="program-link">
+                        Pelajari Program <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="program-card reveal">
+
+                <div class="program-image">
+
+                    <img src="assets/images/jurusan/rekayasa-perangkat-lunak.jpg"
+                         alt="Pembelajaran Rekayasa Perangkat Lunak"
+                         loading="lazy">
+
+                    <span class="program-tag">PROGRAM 02</span>
+
+                </div>
+
+                <div class="program-content">
+
+                    <span class="small-label">RPL</span>
+
+                    <h3>Rekayasa Perangkat Lunak</h3>
+
+                    <p>
+                        Mempelajari dasar pemrograman,
+                        pengembangan aplikasi, pengelolaan
+                        basis data, desain antarmuka,
+                        dan pengembangan website.
+                    </p>
+
+                    <a href="#rpl" class="program-link">
+                        Pelajari Program <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MANAGEMEN PERKANTORAN -->
+
+<section class="program-detail" id="mp">
+
+    <div class="container detail-grid">
+
+        <div class="detail-image reveal">
+
+            <img src="assets/images/jurusan/mp-detail.jpg"
+                 alt="Kegiatan pembelajaran Manajemen Perkantoran"
+                 loading="lazy">
+
+        </div>
+
+
+        <div class="detail-content reveal">
+
+            <span class="detail-label">PROGRAM KEAHLIAN 01</span>
+
+            <h2>Manajemen Perkantoran (MP)</h2>
+
+            <p>
+                Manajemen Perkantoran merupakan bidang
+                keahlian yang berfokus pada pengelolaan
+                administrasi dan operasional perkantoran.
+                Peserta didik diperkenalkan dengan berbagai
+                aktivitas yang mendukung kelancaran
+                pekerjaan administrasi dalam suatu organisasi
+                maupun perusahaan.
+            </p>
+
+            <p>
+                Pembelajaran diarahkan pada pengembangan
+                kemampuan administrasi, komunikasi,
+                pengelolaan dokumen, pelayanan, dan penggunaan
+                teknologi perkantoran.
+            </p>
+
+            <h3 class="competency-title">
+                Kompetensi yang Dipelajari
+            </h3>
+
+            <div class="competency-list">
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Administrasi perkantoran
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Pengelolaan arsip dan dokumen
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Korespondensi bisnis
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Pelayanan pelanggan
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Aplikasi perkantoran
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Komunikasi bisnis
+                </div>
+
+            </div>
+
+            <a href="#karier-mp" class="detail-button">
+                Lihat Peluang Karier <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REKAYASA PERANGKAT LUNAK -->
+
+<section class="program-detail" id="rpl">
+
+    <div class="container detail-grid reverse">
+
+        <div class="detail-image reveal">
+
+            <img src="assets/images/jurusan/rpl-detail.jpg"
+                 alt="Kegiatan pembelajaran Rekayasa Perangkat Lunak"
+                 loading="lazy">
+
+        </div>
+
+
+        <div class="detail-content reveal">
+
+            <span class="detail-label">PROGRAM KEAHLIAN 02</span>
+
+            <h2>Rekayasa Perangkat Lunak (RPL)</h2>
+
+            <p>
+                Rekayasa Perangkat Lunak merupakan bidang
+                keahlian yang berkaitan dengan proses
+                perancangan, pengembangan, pengujian,
+                dan pemeliharaan perangkat lunak.
+            </p>
+
+            <p>
+                Peserta didik diperkenalkan pada dasar
+                pemrograman, pengembangan website,
+                pengelolaan basis data, serta proses
+                pembuatan aplikasi untuk menyelesaikan
+                berbagai permasalahan.
+            </p>
+
+            <h3 class="competency-title">
+                Kompetensi yang Dipelajari
+            </h3>
+
+            <div class="competency-list">
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Dasar pemrograman
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Pengembangan website
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    HTML, CSS, dan JavaScript
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Basis data dan SQL
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Perancangan antarmuka
+                </div>
+
+                <div class="competency-item">
+                    <i class="fas fa-check-circle"></i>
+                    Pengujian perangkat lunak
+                </div>
+
+            </div>
+
+            <a href="#karier-rpl" class="detail-button">
+                Lihat Peluang Karier <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LEARNING ACTIVITIES -->
+
+<section class="activity-section section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">PENGALAMAN BELAJAR</span>
+
+            <h2>Belajar Melalui Teori dan Praktik</h2>
+
+            <p>
+                Pembelajaran kejuruan menggabungkan
+                pemahaman materi dan penerapan keterampilan
+                dalam aktivitas pembelajaran.
+            </p>
+
+        </div>
+
+
+        <div class="activity-grid">
+
+            <div class="activity-card reveal">
+
+                <div class="activity-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+
+                <h3>Pembelajaran Teori</h3>
+
+                <p>
+                    Memahami konsep, prinsip, dan pengetahuan
+                    dasar sesuai kompetensi program keahlian.
+                </p>
+
+            </div>
+
+
+            <div class="activity-card reveal">
+
+                <div class="activity-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+
+                <h3>Praktik Kejuruan</h3>
+
+                <p>
+                    Menerapkan pengetahuan melalui aktivitas
+                    praktik dan penggunaan perangkat
+                    pendukung pembelajaran.
+                </p>
+
+            </div>
+
+
+            <div class="activity-card reveal">
+
+                <div class="activity-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+
+                <h3>Praktik Kerja Lapangan</h3>
+
+                <p>
+                    Memperoleh pengalaman mengenal lingkungan
+                    kerja dan menerapkan kompetensi melalui
+                    kegiatan PKL sesuai program sekolah.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CAREER OPPORTUNITIES -->
+
+<section class="career-section section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">PROSPEK KARIER</span>
+
+            <h2>Peluang Masa Depan</h2>
+
+            <p>
+                Kompetensi yang dikembangkan dapat menjadi
+                bekal untuk melanjutkan pendidikan maupun
+                mempersiapkan diri memasuki dunia kerja.
+            </p>
+
+        </div>
+
+
+        <h3 id="karier-mp" style="color:#0B3B75;margin-bottom:20px;font-size:17px;">
+            <i class="fas fa-briefcase" style="color:#FF8C00;"></i>
+            Peluang Karier Manajemen Perkantoran
+        </h3>
+
+
+        <div class="career-grid" style="margin-bottom:40px;">
+
+            <div class="career-card">
+                <i class="fas fa-file-alt"></i>
+                <h3>Staf Administrasi</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-folder-open"></i>
+                <h3>Petugas Pengarsipan</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-headset"></i>
+                <h3>Customer Service</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-user-tie"></i>
+                <h3>Asisten Perkantoran</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-desk"></i>
+                <h3>Staf Operasional</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-building"></i>
+                <h3>Staf Layanan Bisnis</h3>
+            </div>
+
+        </div>
+
+
+        <h3 id="karier-rpl" style="color:#0B3B75;margin-bottom:20px;font-size:17px;">
+            <i class="fas fa-code" style="color:#FF8C00;"></i>
+            Peluang Karier Rekayasa Perangkat Lunak
+        </h3>
+
+
+        <div class="career-grid">
+
+            <div class="career-card">
+                <i class="fas fa-code"></i>
+                <h3>Junior Web Developer</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Programmer Pemula</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-palette"></i>
+                <h3>UI Designer</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-bug"></i>
+                <h3>Software Tester</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-database"></i>
+                <h3>Asisten Pengelola Database</h3>
+            </div>
+
+            <div class="career-card">
+                <i class="fas fa-globe"></i>
+                <h3>Web Administrator</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMPARISON -->
+
+<section class="comparison-section section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">KENALI PERBEDAANNYA</span>
+
+            <h2>MP atau RPL?</h2>
+
+            <p>
+                Setiap program memiliki karakteristik
+                pembelajaran yang berbeda. Kenali
+                perbedaannya sebelum menentukan pilihan.
+            </p>
+
+        </div>
+
+
+        <div class="comparison-wrapper reveal">
+
+            <table class="comparison-table">
+
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Manajemen Perkantoran</th>
+                        <th>Rekayasa Perangkat Lunak</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Fokus Utama</td>
+                        <td>Administrasi dan operasional kantor</td>
+                        <td>Pengembangan perangkat lunak</td>
+                    </tr>
+
+                    <tr>
+                        <td>Aktivitas</td>
+                        <td>Pengelolaan dokumen, arsip, dan layanan</td>
+                        <td>Pemrograman, desain, dan pengujian aplikasi</td>
+                    </tr>
+
+                    <tr>
+                        <td>Teknologi</td>
+                        <td>Aplikasi perkantoran dan sistem administrasi</td>
+                        <td>Bahasa pemrograman dan perangkat pengembangan</td>
+                    </tr>
+
+                    <tr>
+                        <td>Keterampilan</td>
+                        <td>Komunikasi, administrasi, dan organisasi</td>
+                        <td>Logika, pemecahan masalah, dan pemrograman</td>
+                    </tr>
+
+                    <tr>
+                        <td>Bidang Karier</td>
+                        <td>Administrasi dan layanan bisnis</td>
+                        <td>Teknologi informasi dan pengembangan aplikasi</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="gallery-section section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">DOKUMENTASI</span>
+
+            <h2>Aktivitas Pembelajaran</h2>
+
+            <p>
+                Dokumentasi kegiatan peserta didik
+                dalam mengembangkan kompetensi
+                sesuai program keahlian.
+            </p>
+
+        </div>
+
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item reveal">
+
+                <img src="assets/images/jurusan/galeri-mp-1.jpg"
+                     alt="Praktik Manajemen Perkantoran"
+                     loading="lazy">
+
+                <div class="gallery-caption">
+                    Praktik Manajemen Perkantoran
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img src="assets/images/jurusan/galeri-rpl-1.jpg"
+                     alt="Praktik Rekayasa Perangkat Lunak"
+                     loading="lazy">
+
+                <div class="gallery-caption">
+                    Praktik Rekayasa Perangkat Lunak
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img src="assets/images/jurusan/galeri-mp-2.jpg"
+                     alt="Aktivitas pembelajaran administrasi"
+                     loading="lazy">
+
+                <div class="gallery-caption">
+                    Pembelajaran Administrasi
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img src="assets/images/jurusan/galeri-rpl-2.jpg"
+                     alt="Aktivitas pemrograman"
+                     loading="lazy">
+
+                <div class="gallery-caption">
+                    Pembelajaran Pemrograman
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img src="assets/images/jurusan/galeri-mp-3.jpg"
+                     alt="Kegiatan siswa Manajemen Perkantoran"
+                     loading="lazy">
+
+                <div class="gallery-caption">
+                    Kegiatan Peserta Didik MP
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img src="assets/images/jurusan/galeri-rpl-3.jpg"
+                     alt="Kegiatan siswa Rekayasa Perangkat Lunak"
+                     loading="lazy">
+
+                <div class="gallery-caption">
+                    Kegiatan Peserta Didik RPL
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section class="faq-section section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">INFORMASI</span>
+
+            <h2>Pertanyaan Seputar Program Keahlian</h2>
+
+            <p>
+                Beberapa informasi yang dapat membantu
+                calon peserta didik mengenal program
+                keahlian SMK Nurjamilah.
+            </p>
+
+        </div>
+
+
+        <div class="faq-container reveal">
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+                    Apa saja program keahlian yang tersedia?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        SMK Nurjamilah memiliki program
+                        Manajemen Perkantoran (MP) dan
+                        Rekayasa Perangkat Lunak (RPL).
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+                    Apakah siswa akan mendapatkan pembelajaran praktik?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Pembelajaran kejuruan mencakup teori
+                        dan praktik sesuai kompetensi serta
+                        fasilitas yang tersedia di sekolah.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+                    Apakah tersedia kegiatan PKL?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Praktik Kerja Lapangan merupakan
+                        bagian dari pengalaman pembelajaran
+                        pendidikan kejuruan sesuai program
+                        dan ketentuan sekolah.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+                    Bagaimana cara mendaftar?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Informasi pendaftaran dapat diperoleh
+                        melalui halaman PPDB atau menghubungi
+                        pihak sekolah secara langsung.
+                    </p>
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-box reveal">
+
+            <div>
+
+                <h2>Siapkan Masa Depanmu Bersama Kami!</h2>
+
+                <p>
+                    Kenali potensi dirimu, pilih bidang
+                    keahlian yang sesuai, dan mulailah
+                    perjalanan pendidikan bersama
+                    SMK Nurjamilah Bekasi.
+                </p>
+
+            </div>
+
+            <a href="ppdb.html" class="cta-button">
+                Informasi PPDB
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <p>
+            &copy; <span id="year"></span>
+            SMK Nurjamilah Bekasi.
+            Seluruh Hak Cipta Dilindungi.
+        </p>
+
+        <div class="footer-social">
+
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- BACK TO TOP -->
+
+<button class="back-top" id="backTop" aria-label="Kembali ke atas">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+
+<script>
+
+/* MOBILE MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen = navMenu.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+
+});
+
+
+/* CLOSE MENU */
+
+document.querySelectorAll(".nav-menu a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navMenu.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
+    });
+
+});
+
+
+/* NAVBAR SCROLL */
+
+const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", function() {
+
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
+
+});
+
+
+/* BACK TO TOP */
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", function() {
+
+    backTop.classList.toggle("show", window.scrollY > 400);
+
+});
+
+backTop.addEventListener("click", function() {
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold:.12
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const currentItem = this.parentElement;
+
+        const wasActive = currentItem.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach(item => {
+
+            item.classList.remove("active");
+
+            item.querySelector(".faq-answer").style.maxHeight = null;
+
+        });
+
+        if (!wasActive) {
+
+            currentItem.classList.add("active");
+
+            const answer = currentItem.querySelector(".faq-answer");
+
+            answer.style.maxHeight = answer.scrollHeight + "px";
+
+        }
+
+    });
+
+});
+
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+/* CLOSE MENU OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".navbar") &&
+        navMenu.classList.contains("active")) {
+
+        navMenu.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

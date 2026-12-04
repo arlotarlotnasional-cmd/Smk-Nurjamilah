@@ -1,0 +1,2547 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profil Sekolah | SMK Nurjamilah Bekasi</title>
+
+    <meta name="description" content="Kenali SMK Nurjamilah Bekasi melalui sejarah, visi misi, identitas sekolah, sambutan kepala sekolah, tujuan pendidikan, dan fasilitas.">
+
+    <meta name="theme-color" content="#0B3B75">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================================
+   01. GLOBAL CONFIGURATION
+========================================= */
+
+:root {
+    --primary: #0B3B75;
+    --secondary: #1565C0;
+    --orange: #FF8C00;
+    --orange-light: #FFF3E6;
+    --white: #FFFFFF;
+    --dark: #14243A;
+    --gray: #64748B;
+    --light: #F5F8FC;
+    --border: #E8EDF5;
+
+    --shadow: 0 15px 45px rgba(11,59,117,.09);
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin: auto;
+}
+
+.section-padding {
+    padding: 85px 0;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    color: var(--primary);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.9;
+    margin-top: 13px;
+}
+
+
+/* =========================================
+   02. TOPBAR
+========================================= */
+
+.topbar {
+    background: var(--primary);
+    color: white;
+    padding: 10px 0;
+    font-size: 12px;
+}
+
+.topbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.topbar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar i {
+    color: #FFB347;
+}
+
+.topbar-right a:hover {
+    color: #FFB347;
+}
+
+
+/* =========================================
+   03. NAVBAR
+========================================= */
+
+.navbar {
+    height: 88px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid #edf0f5;
+    transition: .3s;
+}
+
+.navbar.scrolled {
+    height: 74px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.07);
+}
+
+.nav-content {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.logo-text h2 {
+    font-size: 17px;
+    color: var(--primary);
+    font-weight: 900;
+}
+
+.logo-text p {
+    font-size: 10px;
+    color: var(--gray);
+    letter-spacing: 1px;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-menu a {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    transition: .3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--secondary);
+}
+
+.nav-menu a.active {
+    position: relative;
+}
+
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 5px;
+}
+
+.nav-cta {
+    background: var(--orange);
+    color: white !important;
+    padding: 13px 20px;
+    border-radius: 8px;
+}
+
+.nav-cta:hover {
+    background: #e77d00;
+}
+
+.nav-cta::after {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   04. PAGE HERO
+========================================= */
+
+.page-hero {
+    min-height: 370px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,32,69,.95),
+            rgba(5,43,87,.77)
+        ),
+        url('assets/images/sekolah/hero-sekolah.jpg');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.page-hero::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -270px;
+}
+
+.page-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 80px 0;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 25px;
+}
+
+.breadcrumb a {
+    color: #FFB347;
+}
+
+.breadcrumb i {
+    font-size: 9px;
+}
+
+.page-hero h1 {
+    color: white;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+}
+
+.page-hero h1 span {
+    color: #FFAA38;
+}
+
+.page-hero p {
+    color: rgba(255,255,255,.83);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 650px;
+}
+
+
+/* =========================================
+   05. INTRODUCTION
+========================================= */
+
+.intro-section {
+    padding: 85px 0;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.intro-image {
+    position: relative;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.image-accent {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: var(--orange);
+    top: -14px;
+    left: -14px;
+    border-radius: 16px;
+    z-index: -1;
+}
+
+.intro-content h2 {
+    font-size: 34px;
+    color: var(--primary);
+    line-height: 1.3;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+.intro-content p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.intro-highlight {
+    background: var(--orange-light);
+    border-left: 4px solid var(--orange);
+    padding: 18px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 25px;
+}
+
+.intro-highlight p {
+    color: #68421D;
+    font-weight: 600;
+    font-style: italic;
+    margin: 0;
+}
+
+
+/* =========================================
+   06. HISTORY
+========================================= */
+
+.history-section {
+    background: var(--light);
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.history-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.history-content h2 {
+    font-size: 32px;
+    color: var(--primary);
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.history-content p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.history-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 12px;
+    margin-top: 23px;
+}
+
+.history-note i {
+    color: var(--orange);
+    font-size: 23px;
+}
+
+.history-note strong {
+    display: block;
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.history-note span {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   07. PRINCIPAL GREETING
+========================================= */
+
+.principal-section {
+    background: white;
+}
+
+.principal-card {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 50px;
+    align-items: center;
+    background: var(--light);
+    padding: 45px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+}
+
+.principal-image {
+    position: relative;
+}
+
+.principal-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+}
+
+.principal-placeholder {
+    width: 100%;
+    height: 390px;
+    background: linear-gradient(135deg, #dce9f8, #f5f8fc);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: var(--primary);
+    gap: 12px;
+}
+
+.principal-placeholder i {
+    font-size: 65px;
+    color: #8aaed7;
+}
+
+.principal-placeholder span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.principal-content h2 {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.principal-content p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 16px;
+}
+
+.principal-name {
+    border-top: 2px solid #dce6f2;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.principal-name h3 {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.principal-name span {
+    color: var(--gray);
+    font-size: 12px;
+    display: block;
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   08. SCHOOL IDENTITY
+========================================= */
+
+.identity-section {
+    background: var(--light);
+}
+
+.identity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.identity-item {
+    background: white;
+    padding: 21px 23px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.identity-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.identity-item span {
+    display: block;
+    color: var(--gray);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.identity-item strong {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   09. VISION & MISSION
+========================================= */
+
+.vision-section {
+    background: white;
+}
+
+.vision-card {
+    background: linear-gradient(135deg, #0B3B75, #1565C0);
+    border-radius: 22px;
+    padding: 45px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.vision-card::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    right: -90px;
+    top: -140px;
+}
+
+.vision-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.15);
+    color: #FFB347;
+    border-radius: 14px;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.vision-card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.vision-card p {
+    font-size: 15px;
+    line-height: 2;
+    max-width: 850px;
+    color: rgba(255,255,255,.88);
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.mission-item {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: .3s;
+}
+
+.mission-item:hover {
+    border-color: #bfd5f0;
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+}
+
+.mission-number {
+    min-width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--orange-light);
+    color: var(--orange);
+    font-size: 13px;
+    font-weight: 900;
+    border-radius: 10px;
+}
+
+.mission-item p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   10. EDUCATIONAL OBJECTIVES
+========================================= */
+
+.objective-section {
+    background: var(--light);
+}
+
+.objective-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.objective-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 30px 25px;
+    border-radius: 17px;
+    transition: .3s;
+}
+
+.objective-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.objective-icon {
+    width: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #EAF2FC;
+    color: var(--secondary);
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.objective-card:nth-child(2) .objective-icon {
+    background: var(--orange-light);
+    color: var(--orange);
+}
+
+.objective-card:nth-child(3) .objective-icon {
+    background: #E7F7EF;
+    color: #16865C;
+}
+
+.objective-card h3 {
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+.objective-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   11. FACILITIES
+========================================= */
+
+.facility-section {
+    background: white;
+}
+
+.facility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.facility-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    transition: .3s;
+}
+
+.facility-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.facility-card:hover img {
+    transform: scale(1.04);
+}
+
+.facility-image {
+    overflow: hidden;
+}
+
+.facility-info {
+    padding: 21px;
+}
+
+.facility-info h3 {
+    font-size: 15px;
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.facility-info p {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   12. CALL TO ACTION
+========================================= */
+
+.cta-section {
+    padding: 75px 0;
+    background: var(--light);
+}
+
+.cta-box {
+    background: linear-gradient(120deg, #0B3B75, #1565C0);
+    padding: 50px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    color: white;
+}
+
+.cta-box h2 {
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.cta-box p {
+    font-size: 13px;
+    color: rgba(255,255,255,.8);
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.cta-button {
+    background: var(--orange);
+    padding: 16px 23px;
+    color: white;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.cta-button:hover {
+    background: #e77d00;
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   13. FOOTER
+========================================= */
+
+.footer {
+    background: #082B55;
+    padding: 35px 0;
+    color: white;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer p {
+    color: rgba(255,255,255,.7);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,.12);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .3s;
+}
+
+.footer-social a:hover {
+    background: var(--orange);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   14. BACK TO TOP
+========================================= */
+
+.back-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 10px;
+    background: var(--orange);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .3s;
+    z-index: 900;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   15. SCROLL ANIMATION
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   16. RESPONSIVE TABLET
+========================================= */
+
+@media(max-width: 1000px) {
+
+    .nav-menu {
+        gap: 13px;
+    }
+
+    .nav-menu a {
+        font-size: 10px;
+    }
+
+    .intro-grid,
+    .history-grid {
+        gap: 35px;
+    }
+
+    .principal-card {
+        grid-template-columns: 280px 1fr;
+        gap: 30px;
+        padding: 30px;
+    }
+
+    .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   17. RESPONSIVE MOBILE
+========================================= */
+
+@media(max-width: 768px) {
+
+    .topbar-content {
+        justify-content: center;
+    }
+
+    .topbar-right {
+        display: none;
+    }
+
+    .topbar-left {
+        font-size: 10px;
+    }
+
+    .navbar {
+        height: 75px;
+    }
+
+    .navbar.scrolled {
+        height: 68px;
+    }
+
+    .logo img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .logo-text h2 {
+        font-size: 14px;
+    }
+
+    .logo-text p {
+        font-size: 9px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 5%;
+        box-shadow: 0 15px 20px rgba(0,0,0,.08);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: .3s;
+    }
+
+    .nav-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-menu li {
+        border-bottom: 1px solid #eef1f5;
+    }
+
+    .nav-menu li:last-child {
+        border: none;
+        padding: 12px 0;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 15px 0;
+        font-size: 13px;
+    }
+
+    .nav-menu a.active::after {
+        display: none;
+    }
+
+    .nav-cta {
+        text-align: center;
+        padding: 13px !important;
+    }
+
+    .page-hero {
+        min-height: 330px;
+    }
+
+    .page-hero-content {
+        padding: 65px 0;
+    }
+
+    .page-hero h1 {
+        font-size: 38px;
+    }
+
+    .section-padding,
+    .intro-section {
+        padding: 65px 0;
+    }
+
+    .intro-grid,
+    .history-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .intro-image img {
+        height: 300px;
+    }
+
+    .intro-content h2,
+    .history-content h2 {
+        font-size: 27px;
+    }
+
+    .history-image img {
+        height: 290px;
+    }
+
+    .principal-card {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 28px;
+    }
+
+    .principal-image {
+        max-width: 340px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .principal-image img,
+    .principal-placeholder {
+        height: 360px;
+    }
+
+    .principal-content h2 {
+        font-size: 25px;
+    }
+
+    .identity-grid,
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .objective-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cta-box {
+        padding: 35px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cta-box h2 {
+        font-size: 24px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   18. SMALL MOBILE
+========================================= */
+
+@media(max-width: 480px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .topbar-left {
+        gap: 10px;
+    }
+
+    .page-hero h1 {
+        font-size: 34px;
+    }
+
+    .objective-grid,
+    .facility-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vision-card {
+        padding: 30px 23px;
+    }
+
+    .vision-card h3 {
+        font-size: 22px;
+    }
+
+    .mission-item {
+        padding: 19px;
+    }
+
+    .cta-box {
+        padding: 30px 22px;
+    }
+
+    .cta-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .back-top {
+        right: 16px;
+        bottom: 16px;
+    }
+
+}
+
+
+/* =========================================
+   19. ACCESSIBILITY
+========================================= */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     TOPBAR
+========================================= -->
+
+<div class="topbar">
+
+    <div class="container topbar-content">
+
+        <div class="topbar-left">
+
+            <div class="topbar-item">
+                <i class="fas fa-envelope"></i>
+                <span>SMK Nurjamilah Bekasi</span>
+            </div>
+
+            <div class="topbar-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Sekolah Menengah Kejuruan</span>
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <a href="#" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="#" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<header class="navbar" id="navbar">
+
+    <div class="container nav-content">
+
+        <a href="index.html" class="logo">
+
+            <img
+                src="assets/images/logo/logo-sekolah.png"
+                alt="Logo SMK Nurjamilah"
+                onerror="this.style.display='none'"
+            >
+
+            <div class="logo-text">
+
+                <h2>SMK NURJAMILAH</h2>
+
+                <p>BEKASI • JAWA BARAT</p>
+
+            </div>
+
+        </a>
+
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Buka navigasi"
+            aria-expanded="false"
+            aria-controls="navMenu"
+        >
+
+            <i class="fas fa-bars"></i>
+
+        </button>
+
+
+        <ul class="nav-menu" id="navMenu">
+
+            <li>
+                <a href="index.html">Beranda</a>
+            </li>
+
+            <li>
+                <a href="profil.html" class="active">Profil</a>
+            </li>
+
+            <li>
+                <a href="jurusan.html">Jurusan</a>
+            </li>
+
+            <li>
+                <a href="prestasi.html">Prestasi</a>
+            </li>
+
+            <li>
+                <a href="berita.html">Berita</a>
+            </li>
+
+            <li>
+                <a href="fasilitas.html">Fasilitas</a>
+            </li>
+
+            <li>
+                <a href="kontak.html">Kontak</a>
+            </li>
+
+            <li>
+                <a href="ppdb.html" class="nav-cta">
+                    PPDB <i class="fas fa-arrow-right"></i>
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     PAGE HERO
+========================================= -->
+
+<section class="page-hero">
+
+    <div class="container page-hero-content">
+
+        <div class="breadcrumb">
+
+            <a href="index.html">
+                Beranda
+            </a>
+
+            <i class="fas fa-chevron-right"></i>
+
+            <span>Profil Sekolah</span>
+
+        </div>
+
+
+        <h1>
+            Profil <span>Sekolah</span>
+        </h1>
+
+
+        <p>
+            Mengenal lebih dekat SMK Nurjamilah Bekasi,
+            mulai dari sejarah, identitas, visi dan misi,
+            hingga lingkungan pendidikan yang mendukung
+            pengembangan potensi peserta didik.
+        </p>
+
+    </div>
+
+</section>
+
+
+<main>
+
+
+<!-- =========================================
+     INTRODUCTION
+========================================= -->
+
+<section class="intro-section">
+
+    <div class="container intro-grid">
+
+        <div class="intro-image reveal">
+
+            <div class="image-accent"></div>
+
+            <img
+                src="assets/images/sekolah/gedung-sekolah.jpg"
+                alt="Lingkungan SMK Nurjamilah Bekasi"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <div class="intro-content reveal">
+
+            <span class="section-label">
+                TENTANG KAMI
+            </span>
+
+            <h2>
+                Mengenal Lebih Dekat SMK Nurjamilah Bekasi
+            </h2>
+
+            <p>
+                SMK Nurjamilah Bekasi merupakan lembaga
+                pendidikan menengah kejuruan yang berkomitmen
+                dalam mengembangkan kemampuan akademik,
+                keterampilan, kreativitas, serta karakter
+                peserta didik.
+            </p>
+
+            <p>
+                Melalui pendidikan yang berorientasi pada
+                kompetensi, peserta didik didorong untuk
+                mengembangkan potensi diri dan mempersiapkan
+                masa depan dengan bekal pengetahuan serta
+                keterampilan yang relevan.
+            </p>
+
+            <div class="intro-highlight">
+
+                <p>
+                    "Mewujudkan generasi yang memiliki
+                    pengetahuan, keterampilan, karakter,
+                    dan kesiapan menghadapi masa depan."
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     HISTORY
+========================================= -->
+
+<section class="history-section section-padding">
+
+    <div class="container history-grid">
+
+        <div class="history-image reveal">
+
+            <img
+                src="assets/images/sekolah/sejarah-sekolah.jpg"
+                alt="Dokumentasi SMK Nurjamilah"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <div class="history-content reveal">
+
+            <span class="section-label">
+                PERJALANAN KAMI
+            </span>
+
+            <h2>
+                Sejarah SMK Nurjamilah
+            </h2>
+
+            <p>
+                SMK Nurjamilah Bekasi merupakan institusi
+                pendidikan yang berperan dalam memberikan
+                layanan pendidikan kejuruan bagi masyarakat.
+            </p>
+
+            <p>
+                Perjalanan sekolah dalam menyelenggarakan
+                pendidikan terus diarahkan pada peningkatan
+                kualitas pembelajaran, pengembangan kompetensi
+                peserta didik, serta pembentukan karakter
+                yang baik.
+            </p>
+
+            <p>
+                Seiring perkembangan dunia pendidikan dan
+                kebutuhan dunia kerja, sekolah terus berupaya
+                menghadirkan lingkungan pembelajaran yang
+                mendukung potensi dan kemampuan peserta didik.
+            </p>
+
+            <div class="history-note">
+
+                <i class="fas fa-book-open"></i>
+
+                <div>
+
+                    <strong>Perjalanan Pendidikan</strong>
+
+                    <span>
+                        Bagian sejarah dapat dilengkapi
+                        dengan tahun berdiri dan dokumentasi
+                        resmi sekolah.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     PRINCIPAL GREETING
+========================================= -->
+
+<section class="principal-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                SAMBUTAN PIMPINAN SEKOLAH
+            </span>
+
+            <h2>
+                Sambutan Kepala Sekolah
+            </h2>
+
+            <p>
+                Pesan dan harapan dalam membangun lingkungan
+                pendidikan yang berkualitas.
+            </p>
+
+        </div>
+
+
+        <div class="principal-card reveal">
+
+            <div class="principal-image">
+
+                <!-- Ganti dengan foto resmi kepala sekolah -->
+
+                <div class="principal-placeholder">
+
+                    <i class="fas fa-user-tie"></i>
+
+                    <span>Foto Kepala Sekolah</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="principal-content">
+
+                <h2>
+                    Selamat Datang di SMK Nurjamilah Bekasi
+                </h2>
+
+                <p>
+                    Assalamu'alaikum warahmatullahi wabarakatuh.
+                </p>
+
+                <p>
+                    Puji syukur ke hadirat Tuhan Yang Maha Esa.
+                    Selamat datang di website resmi SMK Nurjamilah
+                    Bekasi. Website ini menjadi salah satu sarana
+                    informasi dan komunikasi untuk memperkenalkan
+                    lingkungan sekolah, program pendidikan,
+                    kegiatan, serta berbagai informasi kepada
+                    masyarakat.
+                </p>
+
+                <p>
+                    Kami berkomitmen untuk terus mengembangkan
+                    pendidikan yang mendorong peserta didik
+                    menjadi pribadi yang berkarakter,
+                    berpengetahuan, terampil, dan mampu
+                    menghadapi perkembangan zaman.
+                </p>
+
+                <p>
+                    Semoga website ini dapat memberikan manfaat
+                    dan menjadi jembatan informasi antara sekolah,
+                    peserta didik, orang tua, alumni, serta
+                    masyarakat.
+                </p>
+
+                <p>
+                    Wassalamu'alaikum warahmatullahi wabarakatuh.
+                </p>
+
+
+                <div class="principal-name">
+
+                    <h3>[Nama Kepala Sekolah]</h3>
+
+                    <span>
+                        Kepala SMK Nurjamilah Bekasi
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     SCHOOL IDENTITY
+========================================= -->
+
+<section class="identity-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                IDENTITAS RESMI
+            </span>
+
+            <h2>
+                Identitas Sekolah
+            </h2>
+
+            <p>
+                Informasi umum mengenai identitas
+                SMK Nurjamilah Bekasi.
+            </p>
+
+        </div>
+
+
+        <div class="identity-grid">
+
+            <div class="identity-item reveal">
+
+                <span>Nama Sekolah</span>
+
+                <strong>SMK Nurjamilah</strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>Jenjang Pendidikan</span>
+
+                <strong>Sekolah Menengah Kejuruan (SMK)</strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>Status Sekolah</span>
+
+                <strong>[Isi status resmi sekolah]</strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>NPSN</span>
+
+                <strong>[Isi NPSN sekolah]</strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>Alamat</span>
+
+                <strong>[Isi alamat lengkap sekolah]</strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>Kecamatan</span>
+
+                <strong>[Isi kecamatan]</strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>Kota / Kabupaten</span>
+
+                <strong>Bekasi</strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>Provinsi</span>
+
+                <strong>Jawa Barat</strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>Program Keahlian</span>
+
+                <strong>
+                    Manajemen Perkantoran dan
+                    Rekayasa Perangkat Lunak
+                </strong>
+
+            </div>
+
+
+            <div class="identity-item reveal">
+
+                <span>Website</span>
+
+                <strong>Website Profil SMK Nurjamilah</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     VISION & MISSION
+========================================= -->
+
+<section class="vision-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                ARAH DAN KOMITMEN
+            </span>
+
+            <h2>
+                Visi dan Misi Sekolah
+            </h2>
+
+            <p>
+                Landasan dan arah penyelenggaraan
+                pendidikan di SMK Nurjamilah Bekasi.
+            </p>
+
+        </div>
+
+
+        <!-- VISI -->
+
+        <div class="vision-card reveal">
+
+            <div class="vision-icon">
+
+                <i class="fas fa-eye"></i>
+
+            </div>
+
+            <h3>Visi Sekolah</h3>
+
+            <p>
+                [Masukkan rumusan visi resmi SMK Nurjamilah
+                sesuai dokumen sekolah.]
+            </p>
+
+        </div>
+
+
+        <!-- MISI -->
+
+        <div class="mission-grid">
+
+            <div class="mission-item reveal">
+
+                <div class="mission-number">01</div>
+
+                <p>
+                    Menyelenggarakan pembelajaran yang
+                    berkualitas untuk mengembangkan
+                    pengetahuan dan kompetensi peserta didik.
+                </p>
+
+            </div>
+
+
+            <div class="mission-item reveal">
+
+                <div class="mission-number">02</div>
+
+                <p>
+                    Membentuk peserta didik yang disiplin,
+                    bertanggung jawab, dan memiliki karakter
+                    yang baik.
+                </p>
+
+            </div>
+
+
+            <div class="mission-item reveal">
+
+                <div class="mission-number">03</div>
+
+                <p>
+                    Mengembangkan keterampilan, kreativitas,
+                    dan kemampuan peserta didik sesuai
+                    bidang keahlian.
+                </p>
+
+            </div>
+
+
+            <div class="mission-item reveal">
+
+                <div class="mission-number">04</div>
+
+                <p>
+                    Mendorong peserta didik agar mampu
+                    beradaptasi dengan perkembangan
+                    teknologi dan kebutuhan dunia kerja.
+                </p>
+
+            </div>
+
+
+            <div class="mission-item reveal">
+
+                <div class="mission-number">05</div>
+
+                <p>
+                    Membangun lingkungan pendidikan yang
+                    aman, nyaman, positif, dan mendukung
+                    pengembangan potensi.
+                </p>
+
+            </div>
+
+
+            <div class="mission-item reveal">
+
+                <div class="mission-number">06</div>
+
+                <p>
+                    Meningkatkan kerja sama dengan orang tua,
+                    masyarakat, serta dunia usaha dan dunia
+                    industri.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     EDUCATIONAL OBJECTIVES
+========================================= -->
+
+<section class="objective-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                TUJUAN PENDIDIKAN
+            </span>
+
+            <h2>
+                Mempersiapkan Generasi Masa Depan
+            </h2>
+
+            <p>
+                Pendidikan diarahkan untuk membentuk
+                peserta didik yang memiliki bekal
+                pengetahuan, keterampilan, dan karakter.
+            </p>
+
+        </div>
+
+
+        <div class="objective-grid">
+
+            <div class="objective-card reveal">
+
+                <div class="objective-icon">
+
+                    <i class="fas fa-graduation-cap"></i>
+
+                </div>
+
+                <h3>Kompetensi Akademik</h3>
+
+                <p>
+                    Mengembangkan kemampuan berpikir,
+                    pengetahuan, pemahaman, dan keterampilan
+                    belajar peserta didik.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card reveal">
+
+                <div class="objective-icon">
+
+                    <i class="fas fa-laptop-code"></i>
+
+                </div>
+
+                <h3>Keterampilan Kejuruan</h3>
+
+                <p>
+                    Membekali peserta didik dengan kompetensi
+                    sesuai bidang keahlian dan perkembangan
+                    kebutuhan dunia kerja.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card reveal">
+
+                <div class="objective-icon">
+
+                    <i class="fas fa-user-shield"></i>
+
+                </div>
+
+                <h3>Karakter dan Kedisiplinan</h3>
+
+                <p>
+                    Membentuk pribadi yang bertanggung jawab,
+                    disiplin, berintegritas, dan memiliki
+                    sikap positif.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card reveal">
+
+                <div class="objective-icon">
+
+                    <i class="fas fa-lightbulb"></i>
+
+                </div>
+
+                <h3>Kreativitas dan Inovasi</h3>
+
+                <p>
+                    Mendorong kemampuan berpikir kreatif,
+                    mengembangkan ide, dan menghasilkan
+                    karya yang bermanfaat.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card reveal">
+
+                <div class="objective-icon">
+
+                    <i class="fas fa-briefcase"></i>
+
+                </div>
+
+                <h3>Kesiapan Dunia Kerja</h3>
+
+                <p>
+                    Mempersiapkan peserta didik untuk
+                    memasuki dunia kerja maupun
+                    mengembangkan usaha mandiri.
+                </p>
+
+            </div>
+
+
+            <div class="objective-card reveal">
+
+                <div class="objective-icon">
+
+                    <i class="fas fa-users"></i>
+
+                </div>
+
+                <h3>Kemampuan Sosial</h3>
+
+                <p>
+                    Mengembangkan kemampuan komunikasi,
+                    kerja sama, dan kepedulian
+                    terhadap lingkungan masyarakat.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FACILITIES
+========================================= -->
+
+<section class="facility-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                SARANA DAN PRASARANA
+            </span>
+
+            <h2>
+                Fasilitas Sekolah
+            </h2>
+
+            <p>
+                Lingkungan dan fasilitas pendidikan
+                yang mendukung proses pembelajaran
+                serta pengembangan kemampuan peserta didik.
+            </p>
+
+        </div>
+
+
+        <div class="facility-grid">
+
+            <div class="facility-card reveal">
+
+                <div class="facility-image">
+
+                    <img
+                        src="assets/images/fasilitas/ruang-kelas.jpg"
+                        alt="Ruang kelas"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="facility-info">
+
+                    <h3>Ruang Kelas</h3>
+
+                    <p>
+                        Area pembelajaran untuk mendukung
+                        kegiatan belajar mengajar.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="facility-card reveal">
+
+                <div class="facility-image">
+
+                    <img
+                        src="assets/images/fasilitas/laboratorium.jpg"
+                        alt="Laboratorium komputer"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="facility-info">
+
+                    <h3>Laboratorium Komputer</h3>
+
+                    <p>
+                        Sarana pembelajaran praktik
+                        teknologi informasi dan komputer.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="facility-card reveal">
+
+                <div class="facility-image">
+
+                    <img
+                        src="assets/images/fasilitas/perpustakaan.jpg"
+                        alt="Perpustakaan"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="facility-info">
+
+                    <h3>Perpustakaan</h3>
+
+                    <p>
+                        Sarana pendukung literasi dan
+                        pengembangan pengetahuan.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="facility-card reveal">
+
+                <div class="facility-image">
+
+                    <img
+                        src="assets/images/fasilitas/lapangan.jpg"
+                        alt="Lapangan sekolah"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="facility-info">
+
+                    <h3>Lapangan Sekolah</h3>
+
+                    <p>
+                        Area kegiatan olahraga dan
+                        aktivitas peserta didik.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="facility-card reveal">
+
+                <div class="facility-image">
+
+                    <img
+                        src="assets/images/fasilitas/ruang-guru.jpg"
+                        alt="Ruang guru"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="facility-info">
+
+                    <h3>Ruang Guru</h3>
+
+                    <p>
+                        Area kerja dan koordinasi
+                        tenaga pendidik.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="facility-card reveal">
+
+                <div class="facility-image">
+
+                    <img
+                        src="assets/images/fasilitas/lingkungan-sekolah.jpg"
+                        alt="Lingkungan sekolah"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="facility-info">
+
+                    <h3>Lingkungan Sekolah</h3>
+
+                    <p>
+                        Area lingkungan pendidikan
+                        untuk menunjang aktivitas sekolah.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     CALL TO ACTION
+========================================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-box reveal">
+
+            <div>
+
+                <h2>
+                    Mari Menjadi Bagian dari SMK Nurjamilah
+                </h2>
+
+                <p>
+                    Temukan program keahlian dan kesempatan
+                    belajar untuk mengembangkan potensi
+                    serta mempersiapkan masa depan.
+                </p>
+
+            </div>
+
+
+            <a href="ppdb.html" class="cta-button">
+
+                Informasi PPDB
+
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <p>
+            &copy; <span id="currentYear"></span>
+            SMK Nurjamilah Bekasi.
+            Seluruh Hak Cipta Dilindungi.
+        </p>
+
+
+        <div class="footer-social">
+
+            <a href="#" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="#" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================
+     BACK TO TOP
+========================================= -->
+
+<button
+    class="back-top"
+    id="backTop"
+    aria-label="Kembali ke atas"
+>
+
+    <i class="fas fa-arrow-up"></i>
+
+</button>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+/* =========================================
+   01. MOBILE NAVIGATION
+========================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+
+const navMenu = document.getElementById("navMenu");
+
+menuToggle.addEventListener("click", function() {
+
+    navMenu.classList.toggle("active");
+
+    const isOpen = navMenu.classList.contains("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+
+});
+
+
+/* =========================================
+   02. CLOSE MENU
+========================================= */
+
+document.querySelectorAll(".nav-menu a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navMenu.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
+    });
+
+});
+
+
+/* =========================================
+   03. NAVBAR SCROLL
+========================================= */
+
+const navbar = document.getElementById("navbar");
+
+function handleNavbar() {
+
+    if (window.scrollY > 50) {
+
+        navbar.classList.add("scrolled");
+
+    } else {
+
+        navbar.classList.remove("scrolled");
+
+    }
+
+}
+
+window.addEventListener("scroll", handleNavbar);
+
+handleNavbar();
+
+
+/* =========================================
+   04. BACK TO TOP
+========================================= */
+
+const backTop = document.getElementById("backTop");
+
+function handleBackTop() {
+
+    if (window.scrollY > 400) {
+
+        backTop.classList.add("show");
+
+    } else {
+
+        backTop.classList.remove("show");
+
+    }
+
+}
+
+window.addEventListener("scroll", handleBackTop);
+
+backTop.addEventListener("click", function() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* =========================================
+   05. SCROLL REVEAL
+========================================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+
+        threshold: 0.12
+
+    });
+
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+
+/* =========================================
+   06. CURRENT YEAR
+========================================= */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+
+/* =========================================
+   07. CLOSE MOBILE MENU ON OUTSIDE CLICK
+========================================= */
+
+document.addEventListener("click", function(event) {
+
+    const clickedInsideNavbar = event.target.closest(".navbar");
+
+    if (!clickedInsideNavbar && navMenu.classList.contains("active")) {
+
+        navMenu.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

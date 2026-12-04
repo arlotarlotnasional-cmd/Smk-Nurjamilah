@@ -1,0 +1,1737 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kenali fasilitas dan sarana pembelajaran SMK Nurjamilah Bekasi.">
+  <title>Fasilitas Sekolah | SMK Nurjamilah Bekasi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0B3B75;
+      --blue: #1565C0;
+      --orange: #FF8C00;
+      --light-orange: #FFF3E6;
+      --white: #FFFFFF;
+      --text: #253449;
+      --muted: #68778B;
+      --light: #F5F8FC;
+      --border: #E5EAF1;
+      --shadow: 0 12px 35px rgba(11,59,117,.09);
+      --radius: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 9px 0;
+      font-size: 12px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-info {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,.055);
+    }
+
+    .nav-inner {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      line-height: 1.3;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .brand-name small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: var(--orange);
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      color: #435269;
+      transition: .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--orange);
+    }
+
+    .nav-cta {
+      background: var(--orange);
+      color: white !important;
+      padding: 11px 18px;
+      border-radius: 9px;
+    }
+
+    .nav-cta:hover {
+      background: #e87d00;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: var(--light-orange);
+      color: var(--navy);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(5,30,65,.94), rgba(11,59,117,.72)),
+        url("assets/images/sekolah/hero-sekolah.jpg") center/cover;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border: 65px solid rgba(255,140,0,.15);
+      border-radius: 50%;
+      right: -100px;
+      bottom: -170px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 80px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFD08A;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.3vw, 58px);
+      line-height: 1.13;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #FFB347;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: rgba(255,255,255,.85);
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+    }
+
+    .breadcrumb a {
+      color: #FFD08A;
+    }
+
+    /* GENERAL */
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      max-width: 690px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--orange);
+      background: var(--light-orange);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.25;
+      font-weight: 900;
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* STATS */
+    .stats-section {
+      padding: 0;
+      margin-top: -42px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 20px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 12px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+      border: 0;
+    }
+
+    .stat-number {
+      color: var(--navy);
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .stat-number span {
+      color: var(--orange);
+    }
+
+    .stat-item p {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* INTRO */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .intro-image {
+      position: relative;
+      min-height: 390px;
+    }
+
+    .intro-image img {
+      height: 390px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(11,59,117,.93);
+      color: white;
+      padding: 16px 19px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .intro-content h2 {
+      font-size: 34px;
+      line-height: 1.25;
+      color: var(--navy);
+      margin-bottom: 20px;
+      font-weight: 900;
+    }
+
+    .intro-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .intro-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    .intro-point {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      background: var(--light-orange);
+      color: var(--orange);
+      border-radius: 50%;
+      font-size: 13px;
+    }
+
+    /* FACILITY FILTER */
+    .facility-section {
+      background: var(--light);
+    }
+
+    .filter-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: #5D6B7E;
+      padding: 10px 19px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    /* FACILITY CARDS */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .facility-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(11,59,117,.055);
+      transition: .3s;
+    }
+
+    .facility-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .facility-card.hide {
+      display: none;
+    }
+
+    .facility-image {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: #DCE6F2;
+    }
+
+    .facility-image img {
+      height: 100%;
+      transition: .5s;
+    }
+
+    .facility-card:hover .facility-image img {
+      transform: scale(1.06);
+    }
+
+    .facility-tag {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      background: var(--orange);
+      color: white;
+      padding: 7px 12px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .facility-body {
+      padding: 23px;
+    }
+
+    .facility-body h3 {
+      color: var(--navy);
+      font-size: 17px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .facility-body p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .facility-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .facility-more:hover {
+      color: var(--orange);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+      grid-column: 1 / -1;
+    }
+
+    /* PROGRAM FACILITIES */
+    .program-section {
+      background: white;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .program-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: white;
+      transition: .3s;
+    }
+
+    .program-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .program-image {
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .program-image img {
+      height: 100%;
+      transition: .5s;
+    }
+
+    .program-card:hover .program-image img {
+      transform: scale(1.05);
+    }
+
+    .program-content {
+      padding: 26px;
+    }
+
+    .program-code {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-bottom: 9px;
+    }
+
+    .program-content h3 {
+      color: var(--navy);
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .program-content p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .program-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .program-list li {
+      display: flex;
+      gap: 10px;
+      color: #536277;
+      font-size: 12px;
+    }
+
+    .program-list li::before {
+      content: "✓";
+      color: var(--orange);
+      font-weight: 900;
+    }
+
+    /* ENVIRONMENT */
+    .environment-section {
+      background: var(--light);
+    }
+
+    .environment-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .environment-image {
+      height: 390px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .environment-image img {
+      height: 100%;
+    }
+
+    .environment-content h2 {
+      color: var(--navy);
+      font-size: 32px;
+      line-height: 1.3;
+      margin-bottom: 17px;
+    }
+
+    .environment-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 23px;
+    }
+
+    .environment-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .environment-point {
+      padding: 15px;
+      background: white;
+      border-radius: 12px;
+      border-left: 4px solid var(--orange);
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* GALLERY */
+    .gallery-section {
+      background: white;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      grid-template-rows: 190px 190px;
+      gap: 15px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #DCE6F2;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      transition: .5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px 16px 15px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      background: linear-gradient(transparent, rgba(0,0,0,.75));
+    }
+
+    /* IMAGE LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      padding: 25px;
+      background: rgba(0,0,0,.88);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 900px;
+      max-height: 85vh;
+      width: auto;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 35px;
+      cursor: pointer;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 75px 0;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before,
+    .cta-section::after {
+      content: "";
+      position: absolute;
+      border: 45px solid rgba(255,255,255,.055);
+      border-radius: 50%;
+      width: 230px;
+      height: 230px;
+    }
+
+    .cta-section::before {
+      top: -150px;
+      left: -100px;
+    }
+
+    .cta-section::after {
+      bottom: -170px;
+      right: -100px;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(28px, 4vw, 39px);
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
+
+    .cta-content p {
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+      margin-bottom: 27px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .25s;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: white;
+    }
+
+    .btn-orange:hover {
+      background: #e87d00;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.5);
+      color: white;
+      margin-left: 9px;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #071F40;
+      color: white;
+      padding: 65px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 45px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .footer-brand strong {
+      font-size: 14px;
+    }
+
+    .footer-about p {
+      font-size: 12px;
+      color: rgba(255,255,255,.65);
+      max-width: 280px;
+    }
+
+    .footer-column h4 {
+      font-size: 13px;
+      margin-bottom: 19px;
+      color: #FFB347;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .footer-column a {
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: rgba(255,255,255,.55);
+    }
+
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 12px;
+      background: var(--orange);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: .3s;
+      z-index: 900;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) {
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 11px; }
+      .brand { min-width: 190px; }
+      .facility-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner { justify-content: center; text-align: center; }
+      .nav-inner { min-height: 72px; }
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px 5%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        box-shadow: 0 12px 20px rgba(0,0,0,.08);
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid var(--border); }
+      .nav-links li:last-child { border: 0; padding-top: 12px; }
+      .nav-links a { display: block; padding: 12px 0; font-size: 13px; }
+      .nav-links .nav-cta { text-align: center; padding: 12px; }
+
+      .hero { min-height: 380px; }
+      .hero-content { padding: 65px 0; }
+      section { padding: 65px 0; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); padding: 18px 10px; }
+      .stat-item:nth-child(2) { border-right: 0; }
+      .stat-item:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+
+      .intro-grid,
+      .environment-grid { grid-template-columns: 1fr; }
+
+      .intro-image { min-height: 300px; }
+      .intro-image img { height: 300px; }
+
+      .intro-content h2,
+      .environment-content h2 { font-size: 29px; }
+
+      .program-grid { grid-template-columns: 1fr; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 160px 160px;
+      }
+
+      .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .environment-image { height: 300px; }
+    }
+
+    @media (max-width: 520px) {
+      .brand-name { font-size: 13px; }
+      .brand img { width: 42px; height: 42px; }
+      .hero h1 { font-size: 35px; }
+
+      .facility-grid { grid-template-columns: 1fr; }
+      .facility-image { height: 220px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 190px 135px 135px;
+        gap: 9px;
+      }
+
+      .gallery-caption {
+        font-size: 10px;
+        padding: 25px 10px 10px;
+      }
+
+      .environment-points { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+      .footer-about { grid-column: span 2; }
+
+      .btn { width: 100%; margin: 5px 0; }
+      .btn-outline { margin-left: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>SMK Nurjamilah Bekasi — Sekolah untuk Generasi Unggul</div>
+      <div class="topbar-info">
+        <span>📍 Bekasi, Jawa Barat</span>
+        <span>✉️ Informasi Sekolah</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo/logo-sekolah.png" alt="Logo SMK Nurjamilah">
+        <div class="brand-name">
+          SMK NURJAMILAH
+          <small>BEKASI</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Buka menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="jurusan.html">Program Keahlian</a></li>
+        <li><a href="prestasi.html">Prestasi</a></li>
+        <li><a href="berita.html">Berita</a></li>
+        <li><a href="fasilitas.html" class="active">Fasilitas</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+        <li><a href="ppdb.html" class="nav-cta">PPDB</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Sarana dan Prasarana</div>
+        <h1>Ruang Belajar Nyaman,<br><span>Pengalaman Lebih Bermakna.</span></h1>
+        <p>
+          Kenali berbagai fasilitas pendukung pembelajaran yang membantu
+          peserta didik mengembangkan pengetahuan, keterampilan, dan potensi.
+        </p>
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <span>Fasilitas Sekolah</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">00<span>+</span></div>
+          <p>Jenis Fasilitas</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">00</div>
+          <p>Ruang Pembelajaran</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">00</div>
+          <p>Ruang Praktik</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">00<span>+</span></div>
+          <p>Sarana Pendukung</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section>
+    <div class="container intro-grid">
+      <div class="intro-image reveal">
+        <img src="assets/images/fasilitas/fasilitas-utama.jpg"
+          alt="Dokumentasi lingkungan dan fasilitas sekolah">
+        <div class="image-caption">
+          Lingkungan belajar yang mendukung proses pendidikan
+        </div>
+      </div>
+
+      <div class="intro-content reveal">
+        <div class="section-label">Lingkungan Pembelajaran</div>
+        <h2>Fasilitas Pendukung untuk Mengembangkan Potensi Siswa</h2>
+        <p>
+          Sarana dan prasarana pendidikan merupakan bagian penting dalam
+          mendukung proses pembelajaran. Lingkungan belajar yang tertata
+          membantu kegiatan pendidikan berlangsung dengan lebih efektif.
+        </p>
+        <p>
+          Melalui fasilitas pembelajaran dan ruang praktik, peserta didik
+          dapat memperoleh pengalaman belajar yang relevan dengan bidang
+          keahlian yang dipelajari.
+        </p>
+
+        <div class="intro-points">
+          <div class="intro-point">
+            <span class="check-icon">✓</span>
+            <span>Mendukung kegiatan pembelajaran teori dan praktik.</span>
+          </div>
+          <div class="intro-point">
+            <span class="check-icon">✓</span>
+            <span>Membantu pengembangan kompetensi sesuai program keahlian.</span>
+          </div>
+          <div class="intro-point">
+            <span class="check-icon">✓</span>
+            <span>Menciptakan lingkungan belajar yang nyaman dan produktif.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITY LIST -->
+  <section class="facility-section" id="daftar-fasilitas">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="section-label">Sarana dan Prasarana</div>
+        <h2>Jelajahi Fasilitas Sekolah</h2>
+        <p>
+          Pilih kategori untuk melihat berbagai fasilitas yang tersedia
+          di lingkungan sekolah.
+        </p>
+      </div>
+
+      <div class="filter-list">
+        <button class="filter-btn active" data-filter="all">Semua Fasilitas</button>
+        <button class="filter-btn" data-filter="akademik">Pembelajaran</button>
+        <button class="filter-btn" data-filter="praktik">Ruang Praktik</button>
+        <button class="filter-btn" data-filter="umum">Fasilitas Umum</button>
+        <button class="filter-btn" data-filter="pendukung">Pendukung</button>
+      </div>
+
+      <div class="facility-grid" id="facilityGrid">
+
+        <!-- FASILITAS 1 -->
+        <article class="facility-card reveal" data-category="akademik">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/ruang-kelas.jpg" alt="Ruang kelas">
+            <span class="facility-tag">Pembelajaran</span>
+          </div>
+          <div class="facility-body">
+            <h3>Ruang Kelas</h3>
+            <p>
+              Ruang pembelajaran untuk mendukung kegiatan belajar mengajar,
+              diskusi, dan interaksi antara guru dengan peserta didik.
+            </p>
+            <button class="facility-more"
+              data-title="Ruang Kelas"
+              data-image="assets/images/fasilitas/ruang-kelas.jpg"
+              data-description="Ruang kelas digunakan sebagai tempat berlangsungnya kegiatan pembelajaran. Tambahkan informasi mengenai kapasitas, perlengkapan, dan kondisi ruang kelas sesuai keadaan sebenarnya.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <!-- FASILITAS 2 -->
+        <article class="facility-card reveal" data-category="praktik">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/laboratorium-komputer.jpg" alt="Laboratorium komputer">
+            <span class="facility-tag">Ruang Praktik</span>
+          </div>
+          <div class="facility-body">
+            <h3>Laboratorium Komputer</h3>
+            <p>
+              Sarana praktik untuk mendukung pembelajaran teknologi,
+              komputer, dan keterampilan digital.
+            </p>
+            <button class="facility-more"
+              data-title="Laboratorium Komputer"
+              data-image="assets/images/fasilitas/laboratorium-komputer.jpg"
+              data-description="Laboratorium komputer dapat digunakan untuk pembelajaran dan praktik teknologi informasi. Sesuaikan deskripsi ini dengan perangkat, jumlah unit, dan fungsi laboratorium yang benar-benar tersedia.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <!-- FASILITAS 3 -->
+        <article class="facility-card reveal" data-category="akademik">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/perpustakaan.jpg" alt="Perpustakaan sekolah">
+            <span class="facility-tag">Pembelajaran</span>
+          </div>
+          <div class="facility-body">
+            <h3>Perpustakaan</h3>
+            <p>
+              Ruang pendukung literasi untuk membaca, mencari referensi,
+              dan memperluas wawasan peserta didik.
+            </p>
+            <button class="facility-more"
+              data-title="Perpustakaan"
+              data-image="assets/images/fasilitas/perpustakaan.jpg"
+              data-description="Perpustakaan merupakan fasilitas pendukung kegiatan literasi dan pembelajaran mandiri. Tambahkan informasi mengenai koleksi buku dan layanan yang tersedia di sekolah.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <!-- FASILITAS 4 -->
+        <article class="facility-card reveal" data-category="umum">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/lapangan.jpg" alt="Lapangan sekolah">
+            <span class="facility-tag">Fasilitas Umum</span>
+          </div>
+          <div class="facility-body">
+            <h3>Lapangan Sekolah</h3>
+            <p>
+              Area yang dapat dimanfaatkan untuk kegiatan olahraga,
+              upacara, dan aktivitas bersama sesuai penggunaannya.
+            </p>
+            <button class="facility-more"
+              data-title="Lapangan Sekolah"
+              data-image="assets/images/fasilitas/lapangan.jpg"
+              data-description="Lapangan sekolah digunakan untuk kegiatan yang sesuai dengan fungsi dan kondisi area. Tambahkan jenis kegiatan yang benar-benar berlangsung di lokasi ini.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <!-- FASILITAS 5 -->
+        <article class="facility-card reveal" data-category="umum">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/tempat-ibadah.jpg" alt="Tempat ibadah">
+            <span class="facility-tag">Fasilitas Umum</span>
+          </div>
+          <div class="facility-body">
+            <h3>Tempat Ibadah</h3>
+            <p>
+              Sarana untuk mendukung kegiatan keagamaan dan pembinaan
+              karakter spiritual warga sekolah.
+            </p>
+            <button class="facility-more"
+              data-title="Tempat Ibadah"
+              data-image="assets/images/fasilitas/tempat-ibadah.jpg"
+              data-description="Tempat ibadah mendukung kegiatan keagamaan warga sekolah. Sesuaikan keterangan dengan fasilitas dan kegiatan yang tersedia.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <!-- FASILITAS 6 -->
+        <article class="facility-card reveal" data-category="pendukung">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/ruang-guru.jpg" alt="Ruang guru">
+            <span class="facility-tag">Pendukung</span>
+          </div>
+          <div class="facility-body">
+            <h3>Ruang Guru</h3>
+            <p>
+              Ruang kerja dan koordinasi tenaga pendidik dalam mendukung
+              perencanaan serta pelaksanaan pembelajaran.
+            </p>
+            <button class="facility-more"
+              data-title="Ruang Guru"
+              data-image="assets/images/fasilitas/ruang-guru.jpg"
+              data-description="Ruang guru merupakan area kerja tenaga pendidik. Tambahkan informasi mengenai fungsi dan fasilitas pendukung yang tersedia di ruangan ini.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <!-- FASILITAS 7 -->
+        <article class="facility-card reveal" data-category="pendukung">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/tata-usaha.jpg" alt="Ruang tata usaha">
+            <span class="facility-tag">Pendukung</span>
+          </div>
+          <div class="facility-body">
+            <h3>Ruang Tata Usaha</h3>
+            <p>
+              Area pelayanan administrasi sekolah dan pengelolaan
+              kebutuhan administrasi pendidikan.
+            </p>
+            <button class="facility-more"
+              data-title="Ruang Tata Usaha"
+              data-image="assets/images/fasilitas/tata-usaha.jpg"
+              data-description="Ruang tata usaha mendukung pelayanan administrasi sekolah. Sesuaikan informasi dengan layanan administrasi yang tersedia.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <!-- FASILITAS 8 -->
+        <article class="facility-card reveal" data-category="umum">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/kantin.jpg" alt="Kantin sekolah">
+            <span class="facility-tag">Fasilitas Umum</span>
+          </div>
+          <div class="facility-body">
+            <h3>Kantin Sekolah</h3>
+            <p>
+              Area pendukung kebutuhan makanan dan minuman bagi warga
+              sekolah selama kegiatan berlangsung.
+            </p>
+            <button class="facility-more"
+              data-title="Kantin Sekolah"
+              data-image="assets/images/fasilitas/kantin.jpg"
+              data-description="Kantin sekolah dapat menjadi sarana pendukung kebutuhan konsumsi warga sekolah. Sesuaikan deskripsi dengan kondisi dan layanan kantin yang benar-benar tersedia.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <!-- FASILITAS 9 -->
+        <article class="facility-card reveal" data-category="pendukung">
+          <div class="facility-image">
+            <img src="assets/images/fasilitas/toilet.jpg" alt="Toilet sekolah">
+            <span class="facility-tag">Pendukung</span>
+          </div>
+          <div class="facility-body">
+            <h3>Toilet dan Sanitasi</h3>
+            <p>
+              Sarana sanitasi yang mendukung kebersihan dan kenyamanan
+              lingkungan sekolah.
+            </p>
+            <button class="facility-more"
+              data-title="Toilet dan Sanitasi"
+              data-image="assets/images/fasilitas/toilet.jpg"
+              data-description="Fasilitas sanitasi mendukung kebersihan lingkungan sekolah. Tambahkan informasi mengenai kondisi dan sarana sanitasi sesuai hasil pengecekan.">
+              Lihat Detail →
+            </button>
+          </div>
+        </article>
+
+        <div class="empty-state" id="emptyState">
+          Belum ada fasilitas dalam kategori ini.
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM FACILITIES -->
+  <section class="program-section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="section-label">Fasilitas Program Keahlian</div>
+        <h2>Mendukung Pembelajaran Sesuai Kompetensi</h2>
+        <p>
+          Sarana praktik yang relevan membantu siswa mengembangkan
+          keterampilan sesuai program keahlian masing-masing.
+        </p>
+      </div>
+
+      <div class="program-grid">
+
+        <article class="program-card reveal">
+          <div class="program-image">
+            <img src="assets/images/fasilitas/fasilitas-mp.jpg"
+              alt="Dokumentasi fasilitas praktik Manajemen Perkantoran">
+          </div>
+          <div class="program-content">
+            <div class="program-code">PROGRAM KEAHLIAN MP</div>
+            <h3>Manajemen Perkantoran</h3>
+            <p>
+              Pembelajaran Manajemen Perkantoran dapat didukung oleh
+              fasilitas dan perlengkapan praktik administrasi perkantoran.
+            </p>
+            <ul class="program-list">
+              <li>Perangkat komputer untuk praktik administrasi.</li>
+              <li>Perlengkapan dan peralatan pengarsipan.</li>
+              <li>Media pembelajaran pengelolaan dokumen.</li>
+              <li>Peralatan praktik komunikasi perkantoran.</li>
+            </ul>
+            <p style="margin-top:15px;font-size:11px;">
+              *Tampilkan hanya perlengkapan yang benar-benar tersedia.
+            </p>
+          </div>
+        </article>
+
+        <article class="program-card reveal">
+          <div class="program-image">
+            <img src="assets/images/fasilitas/fasilitas-rpl.jpg"
+              alt="Dokumentasi fasilitas praktik Rekayasa Perangkat Lunak">
+          </div>
+          <div class="program-content">
+            <div class="program-code">PROGRAM KEAHLIAN RPL</div>
+            <h3>Rekayasa Perangkat Lunak</h3>
+            <p>
+              Pembelajaran Rekayasa Perangkat Lunak dapat didukung oleh
+              perangkat dan lingkungan praktik teknologi informasi.
+            </p>
+            <ul class="program-list">
+              <li>Komputer untuk praktik pemrograman.</li>
+              <li>Perangkat lunak pendukung pembelajaran.</li>
+              <li>Media praktik pengembangan website.</li>
+              <li>Perangkat pendukung pengujian aplikasi.</li>
+            </ul>
+            <p style="margin-top:15px;font-size:11px;">
+              *Sesuaikan dengan perangkat yang benar-benar tersedia.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ENVIRONMENT -->
+  <section class="environment-section">
+    <div class="container environment-grid">
+      <div class="environment-image reveal">
+        <img src="assets/images/fasilitas/lingkungan-sekolah.jpg"
+          alt="Lingkungan SMK Nurjamilah Bekasi">
+      </div>
+
+      <div class="environment-content reveal">
+        <div class="section-label">Lingkungan Sekolah</div>
+        <h2>Lingkungan Belajar yang Mendukung Perkembangan Siswa</h2>
+        <p>
+          Fasilitas sekolah bukan hanya tentang bangunan dan peralatan,
+          tetapi juga bagaimana lingkungan pendidikan dimanfaatkan untuk
+          mendukung proses belajar, interaksi, dan pengembangan karakter.
+        </p>
+
+        <div class="environment-points">
+          <div class="environment-point">Lingkungan pembelajaran</div>
+          <div class="environment-point">Sarana praktik keahlian</div>
+          <div class="environment-point">Kegiatan warga sekolah</div>
+          <div class="environment-point">Kebersihan dan kenyamanan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="galeri">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="section-label">Galeri Fasilitas</div>
+        <h2>Melihat Lebih Dekat Lingkungan Sekolah</h2>
+        <p>
+          Dokumentasi visual fasilitas dan lingkungan sekolah
+          SMK Nurjamilah Bekasi.
+        </p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <div class="gallery-item">
+          <img src="assets/images/fasilitas/galeri-1.jpg"
+            alt="Galeri fasilitas sekolah 1">
+          <div class="gallery-caption">Lingkungan Sekolah</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="assets/images/fasilitas/galeri-2.jpg"
+            alt="Galeri fasilitas sekolah 2">
+          <div class="gallery-caption">Ruang Pembelajaran</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="assets/images/fasilitas/galeri-3.jpg"
+            alt="Galeri fasilitas sekolah 3">
+          <div class="gallery-caption">Sarana Praktik</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="assets/images/fasilitas/galeri-4.jpg"
+            alt="Galeri fasilitas sekolah 4">
+          <div class="gallery-caption">Aktivitas Siswa</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="assets/images/fasilitas/galeri-5.jpg"
+            alt="Galeri fasilitas sekolah 5">
+          <div class="gallery-caption">Area Sekolah</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog"
+    aria-modal="true" aria-label="Tampilan foto fasilitas">
+    <button class="lightbox-close" id="lightboxClose"
+      aria-label="Tutup foto">×</button>
+    <img src="" id="lightboxImage" alt="Foto fasilitas diperbesar">
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container cta-content">
+      <h2>Temukan Lingkungan Belajar untuk Mengembangkan Potensimu.</h2>
+      <p>
+        Kenali lebih jauh SMK Nurjamilah Bekasi dan dapatkan informasi
+        mengenai program keahlian serta penerimaan peserta didik baru.
+      </p>
+      <a href="ppdb.html" class="btn btn-orange">Informasi PPDB →</a>
+      <a href="jurusan.html" class="btn btn-outline">Lihat Program Keahlian</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-about">
+          <div class="footer-brand">
+            <img src="assets/images/logo/logo-sekolah.png" alt="Logo sekolah">
+            <strong>SMK NURJAMILAH BEKASI</strong>
+          </div>
+          <p>
+            Sekolah vokasi yang berkomitmen untuk mengembangkan potensi,
+            keterampilan, dan karakter peserta didik agar siap menghadapi
+            dunia kerja dan masa depan.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil Sekolah</a></li>
+            <li><a href="jurusan.html">Program Keahlian</a></li>
+            <li><a href="prestasi.html">Prestasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="berita.html">Berita Sekolah</a></li>
+            <li><a href="fasilitas.html">Fasilitas</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="ppdb.html">PPDB</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Program Keahlian</h4>
+          <ul>
+            <li><a href="jurusan.html">Manajemen Perkantoran</a></li>
+            <li><a href="jurusan.html">Rekayasa Perangkat Lunak</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> SMK Nurjamilah Bekasi. Semua Hak Dilindungi.</span>
+        <span>Website Profil dan Informasi Sekolah</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop"
+    aria-label="Kembali ke atas">↑</button>
+
+  <script>
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // FACILITY FILTER
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const facilityCards = document.querySelectorAll(".facility-card");
+    const emptyState = document.getElementById("emptyState");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+        let visibleCount = 0;
+
+        facilityCards.forEach(card => {
+          const category = card.dataset.category;
+          const shouldShow = filter === "all" || category === filter;
+
+          card.classList.toggle("hide", !shouldShow);
+
+          if (shouldShow) visibleCount++;
+        });
+
+        emptyState.style.display =
+          visibleCount === 0 ? "block" : "none";
+      });
+    });
+
+    // FACILITY DETAIL
+    const facilityDetailButtons =
+      document.querySelectorAll(".facility-more");
+
+    facilityDetailButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const title = button.dataset.title;
+        const description = button.dataset.description;
+
+        alert(title + "\n\n" + description);
+      });
+    });
+
+    // GALLERY LIGHTBOX
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".gallery-item img").forEach(image => {
+      image.addEventListener("click", () => {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        lightboxClose.focus();
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+
+    // SCROLL REVEAL
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(element => {
+        revealObserver.observe(element);
+      });
+    } else {
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+    }
+
+    // BACK TO TOP
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 400);
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // FOOTER YEAR
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>

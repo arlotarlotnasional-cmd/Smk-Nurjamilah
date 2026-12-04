@@ -1,0 +1,1526 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dokumentasi prestasi dan pencapaian siswa SMK Nurjamilah Bekasi.">
+  <title>Prestasi Sekolah | SMK Nurjamilah Bekasi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0B3B75;
+      --blue: #1565C0;
+      --orange: #FF8C00;
+      --light-orange: #FFF3E6;
+      --white: #FFFFFF;
+      --text: #253449;
+      --muted: #68778B;
+      --light: #F5F8FC;
+      --border: #E5EAF1;
+      --shadow: 0 12px 35px rgba(11, 59, 117, .09);
+      --radius: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 9px 0;
+      font-size: 12px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-info {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,.055);
+    }
+
+    .nav-inner {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      line-height: 1.3;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .brand-name small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: var(--orange);
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      color: #435269;
+      transition: .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--orange);
+    }
+
+    .nav-cta {
+      background: var(--orange);
+      color: white !important;
+      padding: 11px 18px;
+      border-radius: 9px;
+    }
+
+    .nav-cta:hover {
+      background: #e87d00;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: var(--light-orange);
+      color: var(--navy);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(5,30,65,.93), rgba(11,59,117,.72)),
+        url("assets/images/sekolah/hero-sekolah.jpg") center/cover;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border: 65px solid rgba(255,140,0,.15);
+      border-radius: 50%;
+      right: -100px;
+      bottom: -170px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFD08A;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.3vw, 58px);
+      line-height: 1.13;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #FFB347;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: rgba(255,255,255,.85);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+    }
+
+    .breadcrumb a {
+      color: #FFD08A;
+    }
+
+    /* GENERAL */
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      max-width: 690px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--orange);
+      background: var(--light-orange);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.25;
+      font-weight: 900;
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* STATISTICS */
+    .stats-section {
+      padding: 0;
+      position: relative;
+      z-index: 5;
+      margin-top: -42px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 20px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 12px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+      border: 0;
+    }
+
+    .stat-number {
+      color: var(--navy);
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .stat-number span {
+      color: var(--orange);
+    }
+
+    .stat-item p {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* INTRO */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .intro-image {
+      position: relative;
+      min-height: 390px;
+    }
+
+    .intro-image img {
+      height: 390px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(11,59,117,.92);
+      color: white;
+      padding: 16px 19px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .intro-content .section-label {
+      margin-bottom: 15px;
+    }
+
+    .intro-content h2 {
+      font-size: 34px;
+      line-height: 1.25;
+      color: var(--navy);
+      margin-bottom: 20px;
+      font-weight: 900;
+    }
+
+    .intro-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .intro-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    .intro-point {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      background: var(--light-orange);
+      color: var(--orange);
+      border-radius: 50%;
+      font-size: 13px;
+    }
+
+    /* FILTER */
+    .achievement-section {
+      background: var(--light);
+    }
+
+    .filter-list {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: #5D6B7E;
+      padding: 10px 19px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .achievement-card {
+      background: white;
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(11,59,117,.055);
+      transition: .3s;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .achievement-card.hide {
+      display: none;
+    }
+
+    .achievement-image {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: #DCE6F2;
+    }
+
+    .achievement-image img {
+      height: 100%;
+      transition: .5s;
+    }
+
+    .achievement-card:hover .achievement-image img {
+      transform: scale(1.06);
+    }
+
+    .achievement-category {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      background: var(--orange);
+      color: white;
+      padding: 7px 12px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .achievement-body {
+      padding: 23px;
+    }
+
+    .achievement-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .achievement-body h3 {
+      color: var(--navy);
+      font-size: 17px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .achievement-body p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .achievement-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .achievement-link:hover {
+      color: var(--orange);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+      grid-column: 1 / -1;
+    }
+
+    /* FEATURED */
+    .featured {
+      background: white;
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--navy);
+      color: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .featured-image {
+      min-height: 390px;
+    }
+
+    .featured-image img {
+      height: 100%;
+      min-height: 390px;
+    }
+
+    .featured-content {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-content .section-label {
+      align-self: flex-start;
+      background: rgba(255,140,0,.17);
+      color: #FFC16D;
+    }
+
+    .featured-content h2 {
+      font-size: 29px;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .featured-content p {
+      font-size: 13px;
+      color: rgba(255,255,255,.77);
+      margin-bottom: 22px;
+    }
+
+    .featured-details {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #FFD08A;
+      font-weight: 700;
+    }
+
+    /* GALLERY */
+    .gallery-section {
+      background: var(--light);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      grid-template-rows: 190px 190px;
+      gap: 15px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #DCE6F2;
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      transition: .5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px 16px 15px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      background: linear-gradient(transparent, rgba(0,0,0,.75));
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 75px 0;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before,
+    .cta-section::after {
+      content: "";
+      position: absolute;
+      border: 45px solid rgba(255,255,255,.055);
+      border-radius: 50%;
+      width: 230px;
+      height: 230px;
+    }
+
+    .cta-section::before {
+      top: -150px;
+      left: -100px;
+    }
+
+    .cta-section::after {
+      bottom: -170px;
+      right: -100px;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(28px, 4vw, 39px);
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
+
+    .cta-content p {
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+      margin-bottom: 27px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .25s;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: white;
+    }
+
+    .btn-orange:hover {
+      background: #e87d00;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.5);
+      color: white;
+      margin-left: 9px;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #071F40;
+      color: white;
+      padding: 65px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 45px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .footer-brand strong {
+      font-size: 14px;
+    }
+
+    .footer-about p {
+      font-size: 12px;
+      color: rgba(255,255,255,.65);
+      max-width: 280px;
+    }
+
+    .footer-column h4 {
+      font-size: 13px;
+      margin-bottom: 19px;
+      color: #FFB347;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .footer-column a,
+    .footer-column li {
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: rgba(255,255,255,.55);
+    }
+
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 12px;
+      background: var(--orange);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: .3s;
+      z-index: 900;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) {
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .brand {
+        min-width: 190px;
+      }
+
+      .achievement-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .nav-inner {
+        min-height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px 5%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        box-shadow: 0 12px 20px rgba(0,0,0,.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links li:last-child {
+        border: 0;
+        padding-top: 12px;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 0;
+        font-size: 13px;
+      }
+
+      .nav-links .nav-cta {
+        text-align: center;
+        padding: 12px;
+      }
+
+      .hero {
+        min-height: 390px;
+      }
+
+      .hero-content {
+        padding: 65px 0;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 18px 10px;
+      }
+
+      .stat-item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .stat-item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .intro-grid,
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-image {
+        min-height: 300px;
+      }
+
+      .intro-image img {
+        height: 300px;
+      }
+
+      .intro-content h2 {
+        font-size: 29px;
+      }
+
+      .featured-image,
+      .featured-image img {
+        min-height: 280px;
+        height: 280px;
+      }
+
+      .featured-content {
+        padding: 30px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 160px 160px;
+      }
+
+      .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-name {
+        font-size: 13px;
+      }
+
+      .brand img {
+        width: 42px;
+        height: 42px;
+      }
+
+      .hero h1 {
+        font-size: 35px;
+      }
+
+      .achievement-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .achievement-image {
+        height: 210px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 190px 135px 135px;
+        gap: 9px;
+      }
+
+      .gallery-caption {
+        font-size: 10px;
+        padding: 25px 10px 10px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+      }
+
+      .footer-about {
+        grid-column: span 2;
+      }
+
+      .btn {
+        width: 100%;
+        margin: 5px 0;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+      }
+
+      .featured-content {
+        padding: 25px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>SMK Nurjamilah Bekasi — Sekolah untuk Generasi Unggul</div>
+      <div class="topbar-info">
+        <span>📍 Bekasi, Jawa Barat</span>
+        <span>✉️ Informasi Sekolah</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo/logo-sekolah.png" alt="Logo SMK Nurjamilah">
+        <div class="brand-name">
+          SMK NURJAMILAH
+          <small>BEKASI</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="jurusan.html">Program Keahlian</a></li>
+        <li><a href="prestasi.html" class="active">Prestasi</a></li>
+        <li><a href="berita.html">Berita</a></li>
+        <li><a href="fasilitas.html">Fasilitas</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+        <li><a href="ppdb.html" class="nav-cta">PPDB</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Prestasi dan Pencapaian</div>
+        <h1>Langkah Kecil Hari Ini,<br><span>Prestasi Besar Esok Hari.</span></h1>
+        <p>
+          Setiap pencapaian merupakan bukti dari proses belajar, kerja keras,
+          kreativitas, dan semangat siswa untuk terus berkembang.
+        </p>
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <span>Prestasi Sekolah</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATISTICS -->
+  <div class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">00<span>+</span></div>
+          <p>Total Prestasi</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">00</div>
+          <p>Bidang Kejuaraan</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">00<span>+</span></div>
+          <p>Siswa Berprestasi</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">00</div>
+          <p>Kegiatan Kompetisi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRODUCTION -->
+  <section>
+    <div class="container intro-grid">
+      <div class="intro-image reveal">
+        <img src="assets/images/prestasi/prestasi-utama.jpg" alt="Dokumentasi kegiatan prestasi siswa">
+        <div class="image-caption">
+          Membangun karakter unggul melalui pengalaman dan pencapaian
+        </div>
+      </div>
+
+      <div class="intro-content reveal">
+        <div class="section-label">Semangat Berprestasi</div>
+        <h2>Prestasi Adalah Hasil dari Proses dan Perjuangan</h2>
+        <p>
+          SMK Nurjamilah Bekasi mendorong peserta didik untuk mengembangkan
+          potensi, keterampilan, kreativitas, dan rasa percaya diri melalui
+          berbagai kegiatan pembelajaran maupun kompetisi.
+        </p>
+        <p>
+          Setiap pengalaman menjadi kesempatan bagi siswa untuk belajar,
+          berkolaborasi, menunjukkan kemampuan, serta membangun karakter
+          yang bertanggung jawab.
+        </p>
+
+        <div class="intro-points">
+          <div class="intro-point">
+            <span class="check-icon">✓</span>
+            <span>Mengembangkan kemampuan akademik dan keterampilan.</span>
+          </div>
+          <div class="intro-point">
+            <span class="check-icon">✓</span>
+            <span>Mendorong kreativitas dan inovasi peserta didik.</span>
+          </div>
+          <div class="intro-point">
+            <span class="check-icon">✓</span>
+            <span>Membangun kepercayaan diri dan semangat berkompetisi.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="achievement-section" id="daftar-prestasi">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="section-label">Daftar Pencapaian</div>
+        <h2>Prestasi Siswa dan Sekolah</h2>
+        <p>
+          Dokumentasi berbagai pencapaian yang dapat ditampilkan berdasarkan
+          bidang dan jenis kompetisi.
+        </p>
+      </div>
+
+      <div class="filter-list">
+        <button class="filter-btn active" data-filter="all">Semua Prestasi</button>
+        <button class="filter-btn" data-filter="akademik">Akademik</button>
+        <button class="filter-btn" data-filter="nonakademik">Nonakademik</button>
+        <button class="filter-btn" data-filter="kompetisi">Kompetisi</button>
+      </div>
+
+      <div class="achievement-grid" id="achievementGrid">
+
+        <!-- GANTI DENGAN PRESTASI ASLI -->
+        <article class="achievement-card reveal" data-category="akademik">
+          <div class="achievement-image">
+            <img src="assets/images/prestasi/prestasi-1.jpg" alt="Dokumentasi prestasi akademik">
+            <span class="achievement-category">Akademik</span>
+          </div>
+          <div class="achievement-body">
+            <div class="achievement-meta">
+              <span>📅 Tahun: [Isi Tahun]</span>
+              <span>🏅 [Isi Peringkat]</span>
+            </div>
+            <h3>[Judul Prestasi Akademik]</h3>
+            <p>
+              Tuliskan nama kegiatan, nama siswa atau tim, serta penjelasan
+              singkat mengenai pencapaian yang diraih.
+            </p>
+            <a href="#galeri" class="achievement-link">Lihat Dokumentasi →</a>
+          </div>
+        </article>
+
+        <article class="achievement-card reveal" data-category="nonakademik">
+          <div class="achievement-image">
+            <img src="assets/images/prestasi/prestasi-2.jpg" alt="Dokumentasi prestasi nonakademik">
+            <span class="achievement-category">Nonakademik</span>
+          </div>
+          <div class="achievement-body">
+            <div class="achievement-meta">
+              <span>📅 Tahun: [Isi Tahun]</span>
+              <span>🏅 [Isi Peringkat]</span>
+            </div>
+            <h3>[Judul Prestasi Nonakademik]</h3>
+            <p>
+              Tuliskan bidang kegiatan, peserta yang terlibat, dan hasil
+              pencapaian yang telah diperoleh.
+            </p>
+            <a href="#galeri" class="achievement-link">Lihat Dokumentasi →</a>
+          </div>
+        </article>
+
+        <article class="achievement-card reveal" data-category="kompetisi">
+          <div class="achievement-image">
+            <img src="assets/images/prestasi/prestasi-3.jpg" alt="Dokumentasi kompetisi siswa">
+            <span class="achievement-category">Kompetisi</span>
+          </div>
+          <div class="achievement-body">
+            <div class="achievement-meta">
+              <span>📅 Tahun: [Isi Tahun]</span>
+              <span>🏅 [Isi Peringkat]</span>
+            </div>
+            <h3>[Judul Kompetisi atau Kejuaraan]</h3>
+            <p>
+              Jelaskan nama kompetisi, penyelenggara, serta hasil yang
+              diperoleh oleh peserta didik.
+            </p>
+            <a href="#galeri" class="achievement-link">Lihat Dokumentasi →</a>
+          </div>
+        </article>
+
+        <article class="achievement-card reveal" data-category="akademik">
+          <div class="achievement-image">
+            <img src="assets/images/prestasi/prestasi-4.jpg" alt="Dokumentasi kegiatan akademik">
+            <span class="achievement-category">Akademik</span>
+          </div>
+          <div class="achievement-body">
+            <div class="achievement-meta">
+              <span>📅 Tahun: [Isi Tahun]</span>
+              <span>🏅 [Isi Peringkat]</span>
+            </div>
+            <h3>[Judul Pencapaian Akademik Lainnya]</h3>
+            <p>
+              Tambahkan deskripsi pencapaian akademik berdasarkan
+              dokumentasi dan informasi resmi sekolah.
+            </p>
+            <a href="#galeri" class="achievement-link">Lihat Dokumentasi →</a>
+          </div>
+        </article>
+
+        <article class="achievement-card reveal" data-category="nonakademik">
+          <div class="achievement-image">
+            <img src="assets/images/prestasi/prestasi-5.jpg" alt="Dokumentasi kegiatan siswa">
+            <span class="achievement-category">Nonakademik</span>
+          </div>
+          <div class="achievement-body">
+            <div class="achievement-meta">
+              <span>📅 Tahun: [Isi Tahun]</span>
+              <span>🏅 [Isi Peringkat]</span>
+            </div>
+            <h3>[Judul Pencapaian Nonakademik Lainnya]</h3>
+            <p>
+              Tambahkan informasi pencapaian dari kegiatan ekstrakurikuler,
+              seni, olahraga, atau bidang lainnya.
+            </p>
+            <a href="#galeri" class="achievement-link">Lihat Dokumentasi →</a>
+          </div>
+        </article>
+
+        <article class="achievement-card reveal" data-category="kompetisi">
+          <div class="achievement-image">
+            <img src="assets/images/prestasi/prestasi-6.jpg" alt="Dokumentasi kompetisi sekolah">
+            <span class="achievement-category">Kompetisi</span>
+          </div>
+          <div class="achievement-body">
+            <div class="achievement-meta">
+              <span>📅 Tahun: [Isi Tahun]</span>
+              <span>🏅 [Isi Peringkat]</span>
+            </div>
+            <h3>[Judul Kompetisi Lainnya]</h3>
+            <p>
+              Lengkapi dengan informasi kompetisi dan hasil pencapaian
+              yang dapat diverifikasi.
+            </p>
+            <a href="#galeri" class="achievement-link">Lihat Dokumentasi →</a>
+          </div>
+        </article>
+
+        <div class="empty-state" id="emptyState">
+          Belum ada prestasi dalam kategori ini.
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED ACHIEVEMENT -->
+  <section class="featured">
+    <div class="container">
+      <div class="featured-card reveal">
+        <div class="featured-image">
+          <img src="assets/images/prestasi/prestasi-unggulan.jpg" alt="Dokumentasi prestasi unggulan sekolah">
+        </div>
+        <div class="featured-content">
+          <div class="section-label">Prestasi Unggulan</div>
+          <h2>[Tuliskan Prestasi Unggulan Sekolah]</h2>
+          <p>
+            Gunakan bagian ini untuk menonjolkan satu pencapaian paling
+            membanggakan. Sertakan nama kegiatan, peserta, penyelenggara,
+            dan hasil yang benar-benar diperoleh.
+          </p>
+          <div class="featured-details">
+            <span>🏆 [Nama Penghargaan]</span>
+            <span>📅 [Tahun Pencapaian]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTATION GALLERY -->
+  <section class="gallery-section" id="galeri">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="section-label">Dokumentasi</div>
+        <h2>Momen Perjalanan Prestasi</h2>
+        <p>
+          Setiap foto menjadi bagian dari cerita, pengalaman, dan proses
+          perkembangan peserta didik.
+        </p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <div class="gallery-item">
+          <img src="assets/images/prestasi/galeri-1.jpg" alt="Dokumentasi prestasi siswa 1">
+          <div class="gallery-caption">Dokumentasi Kegiatan 01</div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/prestasi/galeri-2.jpg" alt="Dokumentasi prestasi siswa 2">
+          <div class="gallery-caption">Dokumentasi Kegiatan 02</div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/prestasi/galeri-3.jpg" alt="Dokumentasi prestasi siswa 3">
+          <div class="gallery-caption">Dokumentasi Kegiatan 03</div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/prestasi/galeri-4.jpg" alt="Dokumentasi prestasi siswa 4">
+          <div class="gallery-caption">Dokumentasi Kegiatan 04</div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/prestasi/galeri-5.jpg" alt="Dokumentasi prestasi siswa 5">
+          <div class="gallery-caption">Dokumentasi Kegiatan 05</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container cta-content">
+      <h2>Setiap Siswa Memiliki Potensi untuk Berprestasi.</h2>
+      <p>
+        Mari tumbuh, belajar, berkarya, dan mengembangkan potensi bersama
+        SMK Nurjamilah Bekasi.
+      </p>
+      <a href="ppdb.html" class="btn btn-orange">Informasi PPDB →</a>
+      <a href="jurusan.html" class="btn btn-outline">Lihat Program Keahlian</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-about">
+          <div class="footer-brand">
+            <img src="assets/images/logo/logo-sekolah.png" alt="Logo sekolah">
+            <strong>SMK NURJAMILAH BEKASI</strong>
+          </div>
+          <p>
+            Sekolah vokasi yang berkomitmen untuk mengembangkan potensi,
+            keterampilan, dan karakter peserta didik agar siap menghadapi
+            dunia kerja dan masa depan.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html">Profil Sekolah</a></li>
+            <li><a href="jurusan.html">Program Keahlian</a></li>
+            <li><a href="prestasi.html">Prestasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="berita.html">Berita Sekolah</a></li>
+            <li><a href="fasilitas.html">Fasilitas</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+            <li><a href="ppdb.html">PPDB</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Program Keahlian</h4>
+          <ul>
+            <li><a href="jurusan.html">Manajemen Perkantoran</a></li>
+            <li><a href="jurusan.html">Rekayasa Perangkat Lunak</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> SMK Nurjamilah Bekasi. Semua Hak Dilindungi.</span>
+        <span>Website Profil dan Informasi Sekolah</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Kembali ke atas">↑</button>
+
+  <script>
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // ACHIEVEMENT FILTER
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const achievementCards = document.querySelectorAll(".achievement-card");
+    const emptyState = document.getElementById("emptyState");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+        let visibleCount = 0;
+
+        achievementCards.forEach(card => {
+          const category = card.dataset.category;
+          const shouldShow = filter === "all" || category === filter;
+
+          card.classList.toggle("hide", !shouldShow);
+
+          if (shouldShow) visibleCount++;
+        });
+
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      });
+    });
+
+    // SCROLL REVEAL
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // BACK TO TOP
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 400);
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // FOOTER YEAR
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
